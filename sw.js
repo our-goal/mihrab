@@ -1,6 +1,6 @@
 /* محراب — Service Worker
    نسخة الكاش تتحرك مع كل تحديث للملفات */
-var CACHE = 'mihrab-v1.1.1';
+var CACHE = 'mihrab-v1.2.1';
 var CORE = [
   './',
   './index.html',
@@ -12,21 +12,23 @@ var CORE = [
   './fonts/amiri-700.woff2',
   './fonts/cairo-400.woff2',
   './fonts/cairo-700.woff2',
-  './icons/wordmark-dark.png',
-  './icons/wordmark-light.png',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-192.png',
-  './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png',
-  './icons/favicon-32.png',
-  './icons/favicon.ico'
+  './wordmark-dark.png',
+  './wordmark-light.png',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-192.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png',
+  './favicon-32.png',
+  './favicon.ico'
 ];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
-      return c.addAll(CORE);
+      return Promise.all(CORE.map(function (u) {
+        return c.add(u).catch(function () { return null; });
+      }));
     }).then(function () { return self.skipWaiting(); })
   );
 });

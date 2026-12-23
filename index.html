@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B2138">
-<meta name="description" content="محراب — مواقيت الصلاة والقرآن الكريم والأذكار والأحاديث">
+<meta name="description" content="محراب — مواقيت الصلاة والقرآن والأذكار">
 <title>محراب — مواقيت الصلاة والقرآن والأذكار</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
-<link rel="icon" href="icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="msapplication-TileColor" content="#0B2138">
 <style>
 @font-face{font-family:Amiri;src:url('fonts/amiri-400.woff2') format('woff2');font-weight:400;font-display:swap}
@@ -51,8 +51,8 @@ button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer
  height:100%;width:100%;padding:0 30px;text-align:center}
 .sp-tile{width:126px;height:126px;border-radius:28px;display:block;
  box-shadow:0 22px 48px rgba(0,0,0,.42),0 0 0 1px rgba(248,183,43,.28)}
-.sp-wm{height:38px;width:auto;margin-top:26px;display:block}
-.sp-tag{font-size:13px;color:rgba(255,248,232,.62);margin-top:18px;letter-spacing:.4px}
+.sp-wm{height:44px;width:auto;margin-top:26px;display:block}
+.sp-tag{font-family:"Amiri",serif;font-size:16px;color:rgba(255,248,232,.72);margin-top:14px;letter-spacing:.2px}
 .btn-start{width:210px;height:50px;border-radius:3px;background:var(--gold);color:var(--deep);
  font-weight:700;font-size:15px;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;
  box-shadow:0 10px 26px rgba(248,183,43,.28);margin-top:34px}
@@ -294,9 +294,9 @@ body.night .tab.on{color:var(--gold)}
 
 <div id="splash">
   <div class="sp-in">
-    <img class="sp-tile" src="icons/icon-512.png" alt="محراب">
-    <img class="sp-wm" src="icons/wordmark-dark.png" alt="محراب MIHRAB">
-    <div class="sp-tag">مواقيت الصلاة · القرآن · الأذكار · الأحاديث</div>
+    <img class="sp-tile" src="icon-512.png" alt="محراب">
+    <img class="sp-wm" src="wordmark-dark.png" alt="محراب MIHRAB">
+    <div class="sp-tag">مواقيت الصلاة والقرآن والأذكار</div>
     <button class="btn-start" id="startBtn">ابدأ</button>
   </div>
   <div class="sp-dev">تطوير Our Goal — 01229080711</div>
@@ -306,7 +306,7 @@ body.night .tab.on{color:var(--gold)}
   <div class="hbtns">
     <button id="installBtn" aria-label="تثبيت"><svg viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg>تثبيت</button>
   </div>
-  <div class="brand"><img src="icons/wordmark-dark.png" alt="محراب MIHRAB"></div>
+  <div class="brand"><img src="wordmark-dark.png" alt="محراب MIHRAB"></div>
   <div class="hbtns">
     <button class="icobtn" id="gearBtn" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.1A1.6 1.6 0 009 19.4a1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.6 1.6 0 004.6 15a1.6 1.6 0 00-1.5-1H3a2 2 0 110-4h.1A1.6 1.6 0 004.6 9a1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1A1.6 1.6 0 009 4.6 1.6 1.6 0 0010 3.1V3a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1A1.6 1.6 0 0019.4 9c.2.6.7 1 1.5 1H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg></button>
   </div>
@@ -331,7 +331,7 @@ body.night .tab.on{color:var(--gold)}
     <div class="pills" id="todayPills"></div>
 
     <div class="inst" id="instBanner">
-      <div class="ic"><img src="icons/icon-192.png" alt="محراب"></div>
+      <div class="ic"><img src="icon-192.png" alt="محراب"></div>
       <div class="tx"><b>ثبّت محراب على موبايلك</b><span id="instSub">يفتح زي التطبيقات ويشتغل أوفلاين</span></div>
       <button id="instBannerBtn">تثبيت</button>
     </div>
@@ -493,8 +493,9 @@ body.night .tab.on{color:var(--gold)}
       <div class="gitem" data-act="settings"><div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.1A1.6 1.6 0 009 19.4a1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.6 1.6 0 004.6 15a1.6 1.6 0 00-1.5-1H3a2 2 0 110-4h.1A1.6 1.6 0 004.6 9a1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1A1.6 1.6 0 009 4.6 1.6 1.6 0 0010 3.1V3a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1A1.6 1.6 0 0019.4 9c.2.6.7 1 1.5 1H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg></div><div><b>الإعدادات</b><span>المدينة · الخط · الوضع</span></div></div>
     </div>
     <div class="card" style="margin-top:14px">
-      <div class="sec"><h3>عن التطبيق</h3><span class="chip" id="aboutVer">v1.1.1</span></div>
-      <div class="tiny muted" style="line-height:1.9">محراب — مواقيت الصلاة والقرآن الكريم والأذكار والأحاديث. نصوص القرآن بالرسم العثماني، والأحاديث والأذكار من إسلام ويب بمصادرها.</div>
+      <div class="sec"><h3>عن البرنامج</h3><span class="chip" id="aboutVer">v1.2.1 · build 5</span></div>
+      <div class="tiny muted" style="line-height:1.9"><b style="color:var(--navy);font-size:14px">محراب</b><br>مواقيت الصلاة والقرآن والأذكار.<br>القرآن بالرسم العثماني، والأحاديث والأذكار من إسلام ويب بمصادرها.</div>
+      <button id="shareBtn" style="margin-top:12px;width:100%;height:40px;border-radius:12px;background:rgba(19,58,99,.07);color:var(--navy);font-weight:700;font-size:12.5px">شارك التطبيق</button>
     </div>
     <div class="footerline">تطوير Our Goal — 01229080711</div>
   </section>
@@ -523,8 +524,8 @@ body.night .tab.on{color:var(--gold)}
 
 <script>
 /* ===== محراب v1.1 — تطوير Our Goal ===== */
-var VERSION='1.1.1';
-try{var _av=document.getElementById('aboutVer');if(_av)_av.textContent='v'+VERSION;}catch(e){}
+var VERSION='1.2.0',BUILD='4';
+try{var _av=document.getElementById('aboutVer');if(_av)_av.textContent='v'+VERSION+' · build '+BUILD;}catch(e){}
 var LS='mihrab.v1';
 var CITIES=[
 {id:'cairo',n:'القاهرة',c:'مصر',lat:30.0444,lng:31.2357,tz:'Africa/Cairo'},
@@ -1258,6 +1259,13 @@ function boot(){
  setInterval(function(){tick();},1000);
 }
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
+ var _sb=document.getElementById('shareBtn');
+ if(_sb)_sb.onclick=function(){
+  var t='محراب — مواقيت الصلاة والقرآن والأذكار',u=location.href.split('?')[0];
+  if(navigator.share){navigator.share({title:'محراب',text:t,url:u}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(t+'\n'+u);_sb.textContent='اتنسخ اللينك';setTimeout(function(){_sb.textContent='شارك التطبيق';},1800);}
+  else{_sb.textContent=u;}
+ };
  navigator.serviceWorker.register('sw.js').catch(function(){});
 }
 boot();

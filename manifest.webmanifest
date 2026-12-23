@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "محراب — مواقيت وقرآن وأحاديث",
+  "name": "محراب — مواقيت الصلاة والقرآن والأذكار",
   "short_name": "محراب",
-  "description": "محراب: مواقيت الصلاة، القرآن الكريم كامل، الأذكار، الأحاديث، القبلة والمسبحة — تطوير Our Goal",
+  "description": "مواقيت الصلاة والقرآن والأذكار",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -17,25 +17,25 @@
   ],
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-maskable-192.png",
+      "src": "icon-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icons/icon-maskable-512.png",
+      "src": "icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
