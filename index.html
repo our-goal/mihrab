@@ -515,6 +515,7 @@ body.night .tab.on{color:var(--gold)}
       <div class="tiny muted">الموقع: <b id="qLoc" class="gold">—</b></div>
     </div>
     <div style="padding:16px 16px 0"><button class="btn-start" id="qStart" style="width:100%;margin:0;height:46px;font-size:14px">تشغيل البوصلة</button></div>
+    <div id="diag" style="display:none;margin:14px 16px 0;background:#0B2138;color:#9FD3FF;border-radius:12px;padding:10px 12px;font-family:monospace;font-size:11px;line-height:1.7;direction:ltr;text-align:left"></div>
     <div class="hint" id="qHint"><span>وجّه أعلى الموبايل ناحية الشمال، والسهم الذهبي هو اتجاه القبلة. لو البوصلة بتتحرك غلط حرّك الموبايل على شكل ٨ مرة.</span></div>
     <div class="footerline">تطوير Our Goal — 01229080711</div>
   </section>
@@ -577,7 +578,7 @@ body.night .tab.on{color:var(--gold)}
       <div class="gitem" data-act="settings"><div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.1A1.6 1.6 0 009 19.4a1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.6 1.6 0 004.6 15a1.6 1.6 0 00-1.5-1H3a2 2 0 110-4h.1A1.6 1.6 0 004.6 9a1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1A1.6 1.6 0 009 4.6 1.6 1.6 0 0010 3.1V3a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1A1.6 1.6 0 0019.4 9c.2.6.7 1 1.5 1H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg></div><div><b>الإعدادات</b><span>المدينة · الخط · الوضع</span></div></div>
     </div>
     <div class="card" style="margin-top:14px">
-      <div class="sec"><h3>عن البرنامج</h3><span class="chip" id="aboutVer">v1.4.3 · build 11</span></div>
+      <div class="sec"><h3>عن البرنامج</h3><span class="chip" id="aboutVer">v1.4.4 · build 12</span></div>
       <div class="tiny muted" style="line-height:1.9"><b style="color:var(--navy);font-size:14px">محراب</b><br>مواقيت الصلاة والقرآن والأذكار.<br>القرآن بالرسم العثماني، والأحاديث والأذكار من إسلام ويب بمصادرها.</div>
       <button id="shareBtn" style="margin-top:12px;width:100%;height:40px;border-radius:12px;background:rgba(19,58,99,.07);color:var(--navy);font-weight:700;font-size:12.5px">شارك التطبيق</button>
     </div>
@@ -617,7 +618,7 @@ body.night .tab.on{color:var(--gold)}
 
 <script>
 /* ===== محراب v1.1 — تطوير Our Goal ===== */
-var VERSION='1.4.3',BUILD='11';
+var VERSION='1.4.4',BUILD='12';
 try{var _av=document.getElementById('aboutVer');if(_av)_av.textContent='v'+VERSION+' · build '+BUILD;}catch(e){}
 var LS='mihrab.v1';
 var CITIES=[
@@ -832,7 +833,7 @@ p:[
 
 /* ===== state ===== */
 var S={city:'cairo',method:'egypt',night:false,font:1,vib:true,bookmark:null,marks:[],
- azan:{on:false,snd:'adhan',p:{fajr:1,dhuhr:1,asr:1,maghrib:1,isha:1}},
+ diag:false,azan:{on:false,snd:'adhan',p:{fajr:1,dhuhr:1,asr:1,maghrib:1,isha:1}},
  tasbeeh:{d:0,t:33,c:0,r:0,tot:0},adh:{day:'',k:'morning',v:{}},hd:{k:'nawawi'}};
 function load(){try{var r=JSON.parse(localStorage.getItem(LS)||'{}');for(var k in r){if(r[k]!==undefined&&r[k]!==null)S[k]=r[k];}}catch(e){}}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
@@ -1260,6 +1261,7 @@ function renderHadiths(){
 /* ===== القبلة ===== */
 var KA={lat:21.4225,lng:39.8262};
 var heading=null,sensorOn=false,geo=null,compassSrc='',compassAcc=null,compassHintT=0,lastSensorAt=0;
+var rawOrient={alpha:null,beta:null,gamma:null,absolute:null,wk:null,count:0};
 var QIBLA_HINT='وجّه أعلى الموبايل ناحية الشمال، والسهم الذهبي هو اتجاه القبلة. لو البوصلة بتتحرك غلط حرّك الموبايل على شكل ٨ مرة.';
 function screenAngle(){
  try{
@@ -1269,6 +1271,18 @@ function screenAngle(){
  return 0;
 }
 function circDiff(a,b){return ((a-b+540)%360)-180;}
+/* اتجاه كامل من alpha/beta/gamma — مش بيعتمد على إن الموبايل مسطح */
+function headingFromOrientation(alpha,beta,gamma){
+ var a=alpha*D2R,b=beta*D2R,g=gamma*D2R;
+ var ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cg=Math.cos(g),sg=Math.sin(g);
+ var te=-sa*cb, tn=ca*cb, wTop=Math.hypot(te,tn);
+ var be=-(ca*sg+sa*sb*cg), bn=ca*sb*cg-sa*sg, wBack=Math.hypot(be,bn);
+ var x=0,y=0;
+ if(wTop>0.001){var ht=Math.atan2(te,tn);x+=wTop*Math.cos(ht);y+=wTop*Math.sin(ht);}
+ if(wBack>0.001){var hb=Math.atan2(be,bn);x+=wBack*Math.cos(hb);y+=wBack*Math.sin(hb);}
+ if(!x&&!y)return null;
+ return ((Math.atan2(y,x)*R2D)%360+360)%360;
+}
 function bearing(lat,lng){
  var dL=(KA.lng-lng)*D2R,p1=lat*D2R,p2=KA.lat*D2R;
  var y=Math.sin(dL),x=dcos(lat)*Math.tan(p2)-dsin(lat)*Math.cos(dL);
@@ -1279,6 +1293,22 @@ function distKm(lat,lng){
  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+dcos(lat)*dcos(KA.lat)*Math.sin(dLng/2)*Math.sin(dLng/2);
  return Math.round(R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a)));
 }
+function diagPaint(){
+ var el=document.getElementById('diag');if(!el)return;
+ if(!S.diag){el.style.display='none';return;}
+ el.style.display='block';
+ var c=city(),lat=geo?geo.lat:c.lat,lng=geo?geo.lng:c.lng,b=bearing(lat,lng);
+ var na=(heading===null)?null:((b-heading+360)%360);
+ var age=lastSensorAt?Math.round((Date.now()-lastSensorAt)/1000):'-';
+ el.textContent=
+  'src='+compassSrc+'  abs='+rawOrient.absolute+'  n='+rawOrient.count+'  age='+age+'s\n'+
+  'alpha='+fmt1(rawOrient.alpha)+'  beta='+fmt1(rawOrient.beta)+'  gamma='+fmt1(rawOrient.gamma)+'\n'+
+  'webkitCompassHeading='+fmt1(rawOrient.wk)+'  acc='+(compassAcc===null?'-':compassAcc)+'\n'+
+  'heading='+fmt1(heading)+'  screenAngle='+screenAngle()+'\n'+
+  'qibla='+b.toFixed(1)+'  needle='+fmt1(na)+'\n'+
+  'loc='+(geo?'gps':'city')+' '+lat.toFixed(4)+','+lng.toFixed(4);
+}
+function fmt1(v){return (v===null||v===undefined)?'-':(+v).toFixed(1);}
 function renderQibla(){
  var c=city(),lat=geo?geo.lat:c.lat,lng=geo?geo.lng:c.lng;
  var b=bearing(lat,lng);
@@ -1290,6 +1320,9 @@ function renderQibla(){
 }
 function drawCompass(b){
  var h=(heading===null?0:heading);
+ var wrap=document.getElementById('needle');
+ if(wrap&&wrap.parentNode){try{wrap.parentNode.style.opacity=(heading===null?0.45:1);}catch(e){}}
+
  var nd=document.getElementById('needle'),dr=document.getElementById('dialRot');
  if(nd)nd.setAttribute('transform','rotate('+(b-h)+' 150 150)');
  if(dr)dr.setAttribute('transform','rotate('+(-h)+' 150 150)');
@@ -1331,13 +1364,22 @@ function buildTicks(){
  g.innerHTML=html;
 }
 function onOrient(e){
- /* نقبل الاتجاه المطلق بس. alpha النسبي (absolute=false) مش شمال حقيقي وبيعمل رعشة */
  var raw=null;
  if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading)){
   raw=e.webkitCompassHeading; compassSrc='ios';
  }else if(e.absolute===true&&typeof e.alpha==='number'&&!isNaN(e.alpha)){
-  raw=(360-e.alpha)%360; compassSrc='absolute';
- }else{return;}
+  raw=headingFromOrientation(e.alpha,e.beta||0,e.gamma||0);
+  compassSrc='absolute';
+ }else{
+  rawOrient.absolute=false;rawOrient.count++;
+  return;
+ }
+ rawOrient.alpha=(typeof e.alpha==='number')?e.alpha:null;
+ rawOrient.beta=(typeof e.beta==='number')?e.beta:null;
+ rawOrient.gamma=(typeof e.gamma==='number')?e.gamma:null;
+ rawOrient.absolute=e.absolute===true;
+ rawOrient.wk=(typeof e.webkitCompassHeading==='number')?e.webkitCompassHeading:null;
+ rawOrient.count++;
  lastSensorAt=Date.now();
  sensorOn=true;
  setCompassAccuracy(e.webkitCompassAccuracy!==undefined?e.webkitCompassAccuracy:e.accuracy);
@@ -1405,7 +1447,8 @@ function openSettings(){
   h+='<div class="opt" data-act="perm"><span>اسمح بالإشعارات</span><span class="v">مطلوب للإشعار ‹</span></div>';
  h+='<div class="opt" data-act="push"><span>إشعار الأذان والتطبيق مقفول</span><span class="v">'+(pushState())+' ‹</span></div>';
  h+='<div class="tiny muted" style="line-height:1.75;padding:6px 2px 0">التنبيه جوه التطبيق بيشتغل والتطبيق مفتوح. للإشعار والتطبيق مقفول: شغّل سيرفر البوش (خطوات النشر) من غير أي حاجة تانية.</div>';
- h+='<div style="margin-top:14px;text-align:center" class="tiny muted">محراب v'+VERSION+' · تطوير Our Goal — 01229080711</div>';
+ h+='<div class="opt" data-act="diag"><span>تشخيص البوصلة</span><span class="v">'+(S.diag?'مفتوح ‹':'مقفول ‹')+'</span></div>';
+ h+='<div style="margin-top:14px;text-align:center" class="tiny muted" id="verLine">محراب v'+VERSION+' · تطوير Our Goal — 01229080711</div>';
  panel.innerHTML=h;sheet.className='sheet on';
 }
 function pushState(){return (S.push&&S.push.on)?'متصل':'مقفول';}
@@ -1644,6 +1687,7 @@ panel.addEventListener('click',function(e){
   else if(act==='azanS')openAzanSound();
   else if(act==='perm'){try{Notification.requestPermission().then(function(){openSettings();});}catch(e){}}
   else if(act==='push'){pushToggle();}
+  else if(act==='diag'){S.diag=!S.diag;save();openSettings();if(S.diag)toast('التشخيص ظاهر أسفل شاشة القبلة');}
  }
  var ap=e.target.closest('[data-ap]');
  if(ap){var k2=ap.getAttribute('data-ap');S.azan.p[k2]=S.azan.p[k2]?0:1;save();openAzanPrayers();return;}
@@ -1831,6 +1875,7 @@ function boot(){
  }
  renderToday();loadData();
  setInterval(function(){tick();},1000);
+ setInterval(function(){try{diagPaint();}catch(e){}},250);
 }
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
  var _sb=document.getElementById('shareBtn');
