@@ -576,7 +576,7 @@ body.night .tab.on{color:var(--gold)}
       <div class="gitem" data-act="settings"><div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.1A1.6 1.6 0 009 19.4a1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.6 1.6 0 004.6 15a1.6 1.6 0 00-1.5-1H3a2 2 0 110-4h.1A1.6 1.6 0 004.6 9a1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1A1.6 1.6 0 009 4.6 1.6 1.6 0 0010 3.1V3a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1A1.6 1.6 0 0019.4 9c.2.6.7 1 1.5 1H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg></div><div><b>الإعدادات</b><span>المدينة · الخط · الوضع</span></div></div>
     </div>
     <div class="card" style="margin-top:14px">
-      <div class="sec"><h3>عن البرنامج</h3><span class="chip" id="aboutVer">v1.4.1 · build 9</span></div>
+      <div class="sec"><h3>عن البرنامج</h3><span class="chip" id="aboutVer">v1.4.2 · build 10</span></div>
       <div class="tiny muted" style="line-height:1.9"><b style="color:var(--navy);font-size:14px">محراب</b><br>مواقيت الصلاة والقرآن والأذكار.<br>القرآن بالرسم العثماني، والأحاديث والأذكار من إسلام ويب بمصادرها.</div>
       <button id="shareBtn" style="margin-top:12px;width:100%;height:40px;border-radius:12px;background:rgba(19,58,99,.07);color:var(--navy);font-weight:700;font-size:12.5px">شارك التطبيق</button>
     </div>
@@ -616,7 +616,7 @@ body.night .tab.on{color:var(--gold)}
 
 <script>
 /* ===== محراب v1.1 — تطوير Our Goal ===== */
-var VERSION='1.4.1',BUILD='9';
+var VERSION='1.4.2',BUILD='10';
 try{var _av=document.getElementById('aboutVer');if(_av)_av.textContent='v'+VERSION+' · build '+BUILD;}catch(e){}
 var LS='mihrab.v1';
 var CITIES=[
@@ -1258,7 +1258,16 @@ function renderHadiths(){
 }
 /* ===== القبلة ===== */
 var KA={lat:21.4225,lng:39.8262};
-var heading=null,sensorOn=false,geo=null;
+var heading=null,sensorOn=false,geo=null,compassSrc='',compassAcc=null,compassHintT=0,lastSensorAt=0;
+var QIBLA_HINT='وجّه أعلى الموبايل ناحية الشمال، والسهم الذهبي هو اتجاه القبلة. لو البوصلة بتتحرك غلط حرّك الموبايل على شكل ٨ مرة.';
+function screenAngle(){
+ try{
+  if(screen&&screen.orientation&&typeof screen.orientation.angle==='number')return ((screen.orientation.angle%360)+360)%360;
+  if(typeof window.orientation==='number')return ((window.orientation%360)+360)%360;
+ }catch(e){}
+ return 0;
+}
+function circDiff(a,b){return ((a-b+540)%360)-180;}
 function bearing(lat,lng){
  var dL=(KA.lng-lng)*D2R,p1=lat*D2R,p2=KA.lat*D2R;
  var y=Math.sin(dL),x=dcos(lat)*Math.tan(p2)-dsin(lat)*Math.cos(dL);
@@ -1284,6 +1293,32 @@ function drawCompass(b){
  if(nd)nd.setAttribute('transform','rotate('+(b-h)+' 150 150)');
  if(dr)dr.setAttribute('transform','rotate('+(-h)+' 150 150)');
 }
+/* اتجاه مطلق: 0 = الشمال، بيزيد مع عقارب الساعة */
+function applyHeading(raw){
+ if(raw===null||isNaN(raw))return;
+ var h=((raw+screenAngle())%360+360)%360;
+ if(heading===null){heading=h;}
+ else{
+  var d=circDiff(h,heading);
+  if(Math.abs(d)<1.2)return;
+  heading=((heading+d*0.18)%360+360)%360;
+ }
+ drawCompass(bearing(geo?geo.lat:city().lat,geo?geo.lng:city().lng));
+}
+function compassHint(msg){
+ var el=document.getElementById('qHint');
+ if(el&&el.getAttribute('data-msg')!==msg){el.innerHTML='<span>'+msg+'</span>';el.setAttribute('data-msg',msg);}
+}
+function setCompassAccuracy(acc){
+ if(typeof acc!=='number')return;
+ compassAcc=acc;
+ if(acc<0||acc>25){
+  var now=Date.now();
+  if(now-compassHintT>2500){compassHintT=now;compassHint('المستشعر محتاج معايرة — حرّك الموبايل على شكل ٨ براحة، والبوصلة هتثبت لوحدها.');}
+ }else{
+  compassHintT=0;compassHint(QIBLA_HINT);
+ }
+}
 function buildTicks(){
  var g=document.getElementById('ticks');
  if(!g||g.childNodes.length)return;
@@ -1294,22 +1329,38 @@ function buildTicks(){
  }
  g.innerHTML=html;
 }
+function onOrient(e){
+ /* نقبل الاتجاه المطلق بس. alpha النسبي (absolute=false) مش شمال حقيقي وبيعمل رعشة */
+ var raw=null;
+ if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading)){
+  raw=e.webkitCompassHeading; compassSrc='ios';
+ }else if(e.absolute===true&&typeof e.alpha==='number'&&!isNaN(e.alpha)){
+  raw=(360-e.alpha)%360; compassSrc='absolute';
+ }else{return;}
+ lastSensorAt=Date.now();
+ sensorOn=true;
+ setCompassAccuracy(e.webkitCompassAccuracy!==undefined?e.webkitCompassAccuracy:e.accuracy);
+ applyHeading(raw);
+}
 function startCompass(){
  function attach(){
-  function h(e){
-   var a=null;
-   if(typeof e.webkitCompassHeading==='number')a=e.webkitCompassHeading;
-   else if(typeof e.alpha==='number')a=360-e.alpha;
-   if(a!==null&&!isNaN(a)){heading=a;renderQibla();}
-  }
-  window.addEventListener('deviceorientationabsolute',h,true);
-  window.addEventListener('deviceorientation',h,true);
-  sensorOn=true;
-  document.getElementById('qStart').textContent='البوصلة شغالة — حرّك الموبايل على شكل ٨ لو مش مظبوطة';
+  window.addEventListener('deviceorientationabsolute',onOrient,true);
+  window.addEventListener('deviceorientation',onOrient,true);
+  document.getElementById('qStart').textContent='البوصلة شغالة';
+  compassHint(QIBLA_HINT);
+  clearTimeout(startCompass._t);
+  startCompass._t=setTimeout(function(){
+   if(!lastSensorAt)compassHint('جهازك أو المتصفح مش بيبعت اتجاه مطلق (absolute). البوصلة هنا مش هتشتغل صح — استخدم سهم القبلة والدرجة اللي فوق.');
+  },2500);
  }
+ attach();   /* نربط المستمعين على طول — على أندرويد مفيش إذن أصلاً، وعلى iOS الحوادث بتبدأ بعد الموافقة */
  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
-  DeviceOrientationEvent.requestPermission().then(function(r){if(r==='granted')attach();else document.getElementById('qHint').innerHTML='<span>المتصفح رفض صلاحية الحساس. فعّلها من إعدادات الموقع ثم أعد المحاولة.</span>';}).catch(function(){});
- }else{attach();}
+  try{
+   DeviceOrientationEvent.requestPermission().then(function(r){
+    if(r!=='granted')compassHint('المتصفح رفض صلاحية الحساس. فعّلها من إعدادات الموقع ثم أعد المحاولة.');
+   }).catch(function(){});
+  }catch(e){}
+ }
  if(navigator.geolocation){
   navigator.geolocation.getCurrentPosition(function(p){geo={lat:p.coords.latitude,lng:p.coords.longitude};renderQibla();},function(){}, {enableHighAccuracy:true,timeout:8000,maximumAge:600000});
  }
