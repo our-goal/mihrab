@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="msapplication-TileColor" content="#0B2138">
 <style>
+@font-face{font-family:'Uthmanic HAFS';src:url('fonts/uthmanic-hafs.woff2') format('woff2');font-display:swap}
 @font-face{font-family:Amiri;src:url('fonts/amiri-400.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Amiri;src:url('fonts/amiri-700.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:Cairo;src:url('fonts/cairo-400.woff2') format('woff2');font-weight:400;font-display:swap}
@@ -306,9 +307,9 @@ body.night .tstat b{color:var(--gold)}
 .rd-hdr .ttl{flex:1;font-family:"Amiri",serif;font-size:17px;line-height:1.3}
 .rd-hdr .ttl small{display:block;font-size:10px;color:rgba(255,248,232,.6);font-family:"Cairo",sans-serif}
 .rd-body{flex:1;overflow-y:auto;padding:18px 16px 40px}
-.basmala{font-family:"Amiri",serif;font-size:19px;text-align:center;color:var(--navy);margin:6px 0 14px}
+.basmala{font-family:"Uthmanic HAFS","Amiri",serif;font-size:19px;text-align:center;color:var(--navy);margin:6px 0 14px}
 body.night .basmala{color:var(--gold)}
-.mushaf{font-family:"Amiri",serif;font-size:23px;line-height:2.15;text-align:justify;direction:rtl}
+.mushaf{font-family:"Uthmanic HAFS","Amiri",serif;font-size:24px;line-height:2.12;padding:0 8px;text-align:justify;direction:rtl}
 .mushaf .ay{border-radius:7px;transition:background .35s,box-shadow .35s;padding:1px 2px}
 .mushaf .ay.on{background:rgba(248,183,43,.26);box-shadow:0 0 0 5px rgba(248,183,43,.26)}
 .mushaf .an{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
@@ -576,7 +577,7 @@ body.night .tab.on{color:var(--gold)}
       <div class="gitem" data-act="settings"><div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.1A1.6 1.6 0 009 19.4a1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.6 1.6 0 004.6 15a1.6 1.6 0 00-1.5-1H3a2 2 0 110-4h.1A1.6 1.6 0 004.6 9a1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1A1.6 1.6 0 009 4.6 1.6 1.6 0 0010 3.1V3a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1A1.6 1.6 0 0019.4 9c.2.6.7 1 1.5 1H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg></div><div><b>الإعدادات</b><span>المدينة · الخط · الوضع</span></div></div>
     </div>
     <div class="card" style="margin-top:14px">
-      <div class="sec"><h3>عن البرنامج</h3><span class="chip" id="aboutVer">v1.4.2 · build 10</span></div>
+      <div class="sec"><h3>عن البرنامج</h3><span class="chip" id="aboutVer">v1.4.3 · build 11</span></div>
       <div class="tiny muted" style="line-height:1.9"><b style="color:var(--navy);font-size:14px">محراب</b><br>مواقيت الصلاة والقرآن والأذكار.<br>القرآن بالرسم العثماني، والأحاديث والأذكار من إسلام ويب بمصادرها.</div>
       <button id="shareBtn" style="margin-top:12px;width:100%;height:40px;border-radius:12px;background:rgba(19,58,99,.07);color:var(--navy);font-weight:700;font-size:12.5px">شارك التطبيق</button>
     </div>
@@ -616,7 +617,7 @@ body.night .tab.on{color:var(--gold)}
 
 <script>
 /* ===== محراب v1.1 — تطوير Our Goal ===== */
-var VERSION='1.4.2',BUILD='10';
+var VERSION='1.4.3',BUILD='11';
 try{var _av=document.getElementById('aboutVer');if(_av)_av.textContent='v'+VERSION+' · build '+BUILD;}catch(e){}
 var LS='mihrab.v1';
 var CITIES=[

@@ -1,6 +1,6 @@
 /* محراب — Service Worker
    نسخة الكاش تتحرك مع كل تحديث للملفات */
-var CACHE = 'mihrab-v1.4.2';
+var CACHE = 'mihrab-v1.4.3';
 var CORE = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ var CORE = [
   './quran.json',
   './hadiths.json',
   './adhkar.json',
+  './fonts/uthmanic-hafs.woff2',
   './fonts/amiri-400.woff2',
   './fonts/amiri-700.woff2',
   './fonts/cairo-400.woff2',
