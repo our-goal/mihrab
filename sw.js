@@ -1,6 +1,6 @@
 /* محراب — Service Worker
    نسخة الكاش تتحرك مع كل تحديث للملفات */
-var CACHE = 'mihrab-v1.2.2';
+var CACHE = 'mihrab-v1.3.0';
 var CORE = [
   './',
   './index.html',
@@ -26,6 +26,7 @@ var CORE = [
 self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
+      /* كل ملف لوحده — لو ملف ناقص ما يكسرش تركيب الـ SW */
       return Promise.all(CORE.map(function (u) {
         return c.add(u).catch(function () { return null; });
       }));
@@ -48,7 +49,10 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url;
   try { url = new URL(req.url); } catch (err) { return; }
+  /* البث (الراديو) مش ملف — مايتخزنش ولا يتعترض */
   if (url.origin !== location.origin) return;
+  if (req.headers.get('range')) return;
+  if (req.destination === 'audio' || req.destination === 'video') return;
 
   e.respondWith(
     caches.open(CACHE).then(function (c) {
