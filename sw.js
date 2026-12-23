@@ -1,6 +1,6 @@
 /* محراب — Service Worker
    نسخة الكاش تتحرك مع كل تحديث للملفات */
-var CACHE = 'mihrab-v1.3.0';
+var CACHE = 'mihrab-v1.4.1';
 var CORE = [
   './',
   './index.html',
@@ -20,7 +20,12 @@ var CORE = [
   './icon-maskable-512.png',
   './apple-touch-icon.png',
   './favicon-32.png',
-  './favicon.ico'
+  './favicon.ico',
+  './azan-fajr.mp3',
+  './azan-dhuhr.mp3',
+  './azan-asr.mp3',
+  './azan-maghrib.mp3',
+  './azan-isha.mp3'
 ];
 
 self.addEventListener('install', function (e) {
@@ -44,15 +49,32 @@ self.addEventListener('activate', function (e) {
   );
 });
 
+/* إشعارات الأذان (Web Push) */
+self.addEventListener('push', function (e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: 'محراب', body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'محراب', {
+    body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png',
+    tag: d.tag || 'azan', dir: 'rtl', lang: 'ar', data: { url: d.url || './' }
+  }));
+});
+
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  e.waitUntil(clients.matchAll({ type: 'window' }).then(function (list) {
+    for (var i = 0; i < list.length; i++) { if ('focus' in list[i]) return list[i].focus(); }
+    if (clients.openWindow) return clients.openWindow('./');
+  }));
+});
+
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url;
   try { url = new URL(req.url); } catch (err) { return; }
-  /* البث (الراديو) مش ملف — مايتخزنش ولا يتعترض */
+  /* البث الخارجي (الراديو) مايتعترضش ولا يتخزن — ملفات الأذان محلية وبتتكاش */
   if (url.origin !== location.origin) return;
-  if (req.headers.get('range')) return;
-  if (req.destination === 'audio' || req.destination === 'video') return;
+  if (req.headers.get('range') && req.destination !== 'audio') return;
 
   e.respondWith(
     caches.open(CACHE).then(function (c) {

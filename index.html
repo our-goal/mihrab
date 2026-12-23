@@ -190,6 +190,16 @@ body.night .rerr{background:rgba(248,183,43,.1);border-color:rgba(248,183,43,.3)
  display:flex;align-items:center;justify-content:center;flex:none}
 #mini .pl2 svg{width:13px;height:13px;fill:currentColor}
 body.hasmini{padding-bottom:158px}
+#azanBar{position:fixed;top:0;left:0;right:0;transform:translateY(-115%);transition:.3s;z-index:120;
+ background:linear-gradient(180deg,#0B2138,#13395F);color:#fff;display:flex;align-items:center;gap:10px;
+ padding:calc(12px + env(safe-area-inset-top)) 14px 12px;box-shadow:0 8px 22px rgba(11,33,56,.3)}
+#azanBar.on{transform:translateY(0)}
+#azanBar .t{font-size:12.5px;line-height:1.6;flex:1}
+#azanBar button{background:var(--gold);color:#0B2138;font-weight:700;font-size:12px;padding:7px 12px;border-radius:10px;border:0}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,18px);background:#13395F;color:#fff;
+ font-size:12.5px;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:95;
+ max-width:84%;text-align:center;box-shadow:0 8px 22px rgba(11,33,56,.25)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 .rhero{display:flex;align-items:center;gap:11px}
 .rhero .av{width:42px;height:42px;border-radius:14px;background:rgba(19,58,99,.07);color:var(--navy);
  display:flex;align-items:center;justify-content:center;flex:none}
@@ -299,6 +309,8 @@ body.night .tstat b{color:var(--gold)}
 .basmala{font-family:"Amiri",serif;font-size:19px;text-align:center;color:var(--navy);margin:6px 0 14px}
 body.night .basmala{color:var(--gold)}
 .mushaf{font-family:"Amiri",serif;font-size:23px;line-height:2.15;text-align:justify;direction:rtl}
+.mushaf .ay{border-radius:7px;transition:background .35s,box-shadow .35s;padding:1px 2px}
+.mushaf .ay.on{background:rgba(248,183,43,.26);box-shadow:0 0 0 5px rgba(248,183,43,.26)}
 .mushaf .an{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
  border-radius:50%;border:1px solid var(--gold);color:#B0790F;font-size:11px;margin:0 3px;vertical-align:middle}
 .rd-nav{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
@@ -564,7 +576,7 @@ body.night .tab.on{color:var(--gold)}
       <div class="gitem" data-act="settings"><div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.1A1.6 1.6 0 009 19.4a1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.6 1.6 0 004.6 15a1.6 1.6 0 00-1.5-1H3a2 2 0 110-4h.1A1.6 1.6 0 004.6 9a1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1A1.6 1.6 0 009 4.6 1.6 1.6 0 0010 3.1V3a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1A1.6 1.6 0 0019.4 9c.2.6.7 1 1.5 1H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg></div><div><b>الإعدادات</b><span>المدينة · الخط · الوضع</span></div></div>
     </div>
     <div class="card" style="margin-top:14px">
-      <div class="sec"><h3>عن البرنامج</h3><span class="chip" id="aboutVer">v1.3.0 · build 7</span></div>
+      <div class="sec"><h3>عن البرنامج</h3><span class="chip" id="aboutVer">v1.4.1 · build 9</span></div>
       <div class="tiny muted" style="line-height:1.9"><b style="color:var(--navy);font-size:14px">محراب</b><br>مواقيت الصلاة والقرآن والأذكار.<br>القرآن بالرسم العثماني، والأحاديث والأذكار من إسلام ويب بمصادرها.</div>
       <button id="shareBtn" style="margin-top:12px;width:100%;height:40px;border-radius:12px;background:rgba(19,58,99,.07);color:var(--navy);font-weight:700;font-size:12.5px">شارك التطبيق</button>
     </div>
@@ -572,6 +584,8 @@ body.night .tab.on{color:var(--gold)}
   </section>
 </main>
 
+<div id="azanBar"><div class="t" id="azanTxt">—</div><button id="azanClose">تم</button></div>
+<div id="toast"></div>
 <div id="mini">
   <div class="rstat" id="miniEq"><i></i><i></i><i></i></div>
   <div class="nm" id="miniName">—<small>راديو</small></div>
@@ -592,6 +606,7 @@ body.night .tab.on{color:var(--gold)}
   <div class="rd-hdr">
     <button class="icobtn" id="rdBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="ttl" id="rdTitle">—<small id="rdSub"></small></div>
+    <button class="icobtn" id="rdMarks" aria-label="العلامات" style="margin:0 4px 0 0"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/></svg></button>
     <button class="icobtn" id="rdBook" aria-label="حفظ الموضع" style="margin:0"><svg viewBox="0 0 24 24"><path d="M7 4h10v17l-5-4-5 4z" stroke-linejoin="round"/></svg></button>
   </div>
   <div class="rd-body" id="rdBody"></div>
@@ -601,7 +616,7 @@ body.night .tab.on{color:var(--gold)}
 
 <script>
 /* ===== محراب v1.1 — تطوير Our Goal ===== */
-var VERSION='1.3.0',BUILD='7';
+var VERSION='1.4.1',BUILD='9';
 try{var _av=document.getElementById('aboutVer');if(_av)_av.textContent='v'+VERSION+' · build '+BUILD;}catch(e){}
 var LS='mihrab.v1';
 var CITIES=[
@@ -610,9 +625,9 @@ var CITIES=[
 {id:'alex',n:'الإسكندرية',c:'مصر',lat:31.2001,lng:29.9187,tz:'Africa/Cairo'},
 {id:'tanta',n:'طنطا',c:'مصر',lat:30.7865,lng:31.0004,tz:'Africa/Cairo'},
 {id:'mansoura',n:'المنصورة',c:'مصر',lat:31.0409,lng:31.3785,tz:'Africa/Cairo'},
-{id:'zagazig',n:'الزقازيق',c:'مصر',lat:30.5877,lng:31.5020,tz:'Africa/Cairo'},
+{id:'zagazig',n:'الزقازيق',c:'مصر',lat:30.5877,lng:31.502,tz:'Africa/Cairo'},
 {id:'banha',n:'بنها',c:'مصر',lat:30.4667,lng:31.1833,tz:'Africa/Cairo'},
-{id:'shebin',n:'شبين الكوم',c:'مصر',lat:30.5586,lng:31.0090,tz:'Africa/Cairo'},
+{id:'shebin',n:'شبين الكوم',c:'مصر',lat:30.5586,lng:31.009,tz:'Africa/Cairo'},
 {id:'kafrelsheikh',n:'كفر الشيخ',c:'مصر',lat:31.1107,lng:30.9388,tz:'Africa/Cairo'},
 {id:'damanhour',n:'دمنهور',c:'مصر',lat:31.0341,lng:30.4682,tz:'Africa/Cairo'},
 {id:'damietta',n:'دمياط',c:'مصر',lat:31.4165,lng:31.8133,tz:'Africa/Cairo'},
@@ -626,44 +641,144 @@ var CITIES=[
 {id:'minya',n:'المنيا',c:'مصر',lat:28.1099,lng:30.7503,tz:'Africa/Cairo'},
 {id:'asyut',n:'أسيوط',c:'مصر',lat:27.1809,lng:31.1837,tz:'Africa/Cairo'},
 {id:'sohag',n:'سوهاج',c:'مصر',lat:26.5591,lng:31.6957,tz:'Africa/Cairo'},
-{id:'qena',n:'قنا',c:'مصر',lat:26.1551,lng:32.7160,tz:'Africa/Cairo'},
+{id:'qena',n:'قنا',c:'مصر',lat:26.1551,lng:32.716,tz:'Africa/Cairo'},
 {id:'luxor',n:'الأقصر',c:'مصر',lat:25.6872,lng:32.6396,tz:'Africa/Cairo'},
 {id:'aswan',n:'أسوان',c:'مصر',lat:24.0889,lng:32.8998,tz:'Africa/Cairo'},
 {id:'hurghada',n:'الغردقة',c:'مصر',lat:27.2579,lng:33.8116,tz:'Africa/Cairo'},
-{id:'sharm',n:'شرم الشيخ',c:'مصر',lat:27.9158,lng:34.3300,tz:'Africa/Cairo'},
-{id:'kharga',n:'الخارجة',c:'مصر',lat:25.4390,lng:30.5586,tz:'Africa/Cairo'},
+{id:'sharm',n:'شرم الشيخ',c:'مصر',lat:27.9158,lng:34.33,tz:'Africa/Cairo'},
+{id:'kharga',n:'الخارجة',c:'مصر',lat:25.439,lng:30.5586,tz:'Africa/Cairo'},
 {id:'makkah',n:'مكة المكرمة',c:'السعودية',lat:21.4225,lng:39.8262,tz:'Asia/Riyadh'},
 {id:'madinah',n:'المدينة المنورة',c:'السعودية',lat:24.4672,lng:39.6111,tz:'Asia/Riyadh'},
 {id:'riyadh',n:'الرياض',c:'السعودية',lat:24.7136,lng:46.6753,tz:'Asia/Riyadh'},
 {id:'jeddah',n:'جدة',c:'السعودية',lat:21.4858,lng:39.1925,tz:'Asia/Riyadh'},
 {id:'dammam',n:'الدمام',c:'السعودية',lat:26.4207,lng:50.0888,tz:'Asia/Riyadh'},
+{id:'taif',n:'الطائف',c:'السعودية',lat:21.2703,lng:40.4158,tz:'Asia/Riyadh'},
+{id:'buraidah',n:'بريدة',c:'السعودية',lat:26.326,lng:43.975,tz:'Asia/Riyadh'},
+{id:'hail',n:'حائل',c:'السعودية',lat:27.5114,lng:41.7208,tz:'Asia/Riyadh'},
+{id:'tabuk',n:'تبوك',c:'السعودية',lat:28.3835,lng:36.5662,tz:'Asia/Riyadh'},
+{id:'abha',n:'أبها',c:'السعودية',lat:18.2164,lng:42.5053,tz:'Asia/Riyadh'},
+{id:'jazan',n:'جيزان',c:'السعودية',lat:16.8892,lng:42.5511,tz:'Asia/Riyadh'},
+{id:'najran',n:'نجران',c:'السعودية',lat:17.4917,lng:44.1322,tz:'Asia/Riyadh'},
+{id:'arar',n:'عرعر',c:'السعودية',lat:30.9753,lng:41.0381,tz:'Asia/Riyadh'},
+{id:'albaha',n:'الباحة',c:'السعودية',lat:20.0129,lng:41.4677,tz:'Asia/Riyadh'},
+{id:'sakaka',n:'سكاكا',c:'السعودية',lat:29.9697,lng:40.2064,tz:'Asia/Riyadh'},
 {id:'dubai',n:'دبي',c:'الإمارات',lat:25.2048,lng:55.2708,tz:'Asia/Dubai'},
 {id:'abudhabi',n:'أبوظبي',c:'الإمارات',lat:24.4539,lng:54.3773,tz:'Asia/Dubai'},
-{id:'doha',n:'الدوحة',c:'قطر',lat:25.2854,lng:51.5310,tz:'Asia/Qatar'},
+{id:'sharjah',n:'الشارقة',c:'الإمارات',lat:25.3463,lng:55.4209,tz:'Asia/Dubai'},
+{id:'alain',n:'العين',c:'الإمارات',lat:24.2075,lng:55.7447,tz:'Asia/Dubai'},
+{id:'doha',n:'الدوحة',c:'قطر',lat:25.2854,lng:51.531,tz:'Asia/Qatar'},
 {id:'kuwait',n:'الكويت',c:'الكويت',lat:29.3759,lng:47.9774,tz:'Asia/Kuwait'},
-{id:'manama',n:'المنامة',c:'البحرين',lat:26.2285,lng:50.5860,tz:'Asia/Bahrain'},
-{id:'muscat',n:'مسقط',c:'عُمان',lat:23.5880,lng:58.3829,tz:'Asia/Muscat'},
+{id:'manama',n:'المنامة',c:'البحرين',lat:26.2285,lng:50.586,tz:'Asia/Bahrain'},
+{id:'muscat',n:'مسقط',c:'عُمان',lat:23.588,lng:58.3829,tz:'Asia/Muscat'},
+{id:'salalah',n:'صلالة',c:'عُمان',lat:17.0151,lng:54.0924,tz:'Asia/Muscat'},
 {id:'amman',n:'عمّان',c:'الأردن',lat:31.9454,lng:35.9284,tz:'Asia/Amman'},
+{id:'irbid',n:'إربد',c:'الأردن',lat:32.5556,lng:35.85,tz:'Asia/Amman'},
+{id:'quds',n:'القدس',c:'فلسطين',lat:31.7683,lng:35.2137,tz:'Asia/Jerusalem'},
+{id:'gaza',n:'غزة',c:'فلسطين',lat:31.5017,lng:34.4668,tz:'Asia/Gaza'},
+{id:'ramallah',n:'رام الله',c:'فلسطين',lat:31.9038,lng:35.2034,tz:'Asia/Hebron'},
+{id:'beirut',n:'بيروت',c:'لبنان',lat:33.8938,lng:35.5018,tz:'Asia/Beirut'},
+{id:'damascus',n:'دمشق',c:'سوريا',lat:33.5138,lng:36.2765,tz:'Asia/Damascus'},
+{id:'aleppo',n:'حلب',c:'سوريا',lat:36.2021,lng:37.1343,tz:'Asia/Damascus'},
 {id:'baghdad',n:'بغداد',c:'العراق',lat:33.3152,lng:44.3661,tz:'Asia/Baghdad'},
+{id:'basra',n:'البصرة',c:'العراق',lat:30.5081,lng:47.7835,tz:'Asia/Baghdad'},
+{id:'mosul',n:'الموصل',c:'العراق',lat:36.335,lng:43.1189,tz:'Asia/Baghdad'},
+{id:'erbil',n:'أربيل',c:'العراق',lat:36.1911,lng:44.0092,tz:'Asia/Baghdad'},
+{id:'sanaa',n:'صنعاء',c:'اليمن',lat:15.3694,lng:44.191,tz:'Asia/Aden'},
+{id:'aden',n:'عدن',c:'اليمن',lat:12.7855,lng:45.0187,tz:'Asia/Aden'},
+{id:'taiz',n:'تعز',c:'اليمن',lat:13.5795,lng:44.0209,tz:'Asia/Aden'},
 {id:'khartoum',n:'الخرطوم',c:'السودان',lat:15.5007,lng:32.5599,tz:'Africa/Khartoum'},
+{id:'portsudan',n:'بورتسودان',c:'السودان',lat:19.6158,lng:37.2164,tz:'Africa/Khartoum'},
 {id:'tripoli',n:'طرابلس',c:'ليبيا',lat:32.8872,lng:13.1913,tz:'Africa/Tripoli'},
+{id:'benghazi',n:'بنغازي',c:'ليبيا',lat:32.1167,lng:20.0667,tz:'Africa/Tripoli'},
 {id:'tunis',n:'تونس',c:'تونس',lat:36.8065,lng:10.1815,tz:'Africa/Tunis'},
+{id:'sfax',n:'صفاقس',c:'تونس',lat:34.7406,lng:10.7603,tz:'Africa/Tunis'},
 {id:'algiers',n:'الجزائر',c:'الجزائر',lat:36.7538,lng:3.0588,tz:'Africa/Algiers'},
+{id:'oran',n:'وهران',c:'الجزائر',lat:35.6971,lng:-0.6308,tz:'Africa/Algiers'},
+{id:'constantine',n:'قسنطينة',c:'الجزائر',lat:36.365,lng:6.6147,tz:'Africa/Algiers'},
 {id:'casablanca',n:'الدار البيضاء',c:'المغرب',lat:33.5731,lng:-7.5898,tz:'Africa/Casablanca'},
+{id:'rabat',n:'الرباط',c:'المغرب',lat:34.0209,lng:-6.8416,tz:'Africa/Casablanca'},
+{id:'marrakesh',n:'مراكش',c:'المغرب',lat:31.6295,lng:-7.9811,tz:'Africa/Casablanca'},
+{id:'fes',n:'فاس',c:'المغرب',lat:34.0331,lng:-5.0003,tz:'Africa/Casablanca'},
+{id:'tangier',n:'طنجة',c:'المغرب',lat:35.7595,lng:-5.834,tz:'Africa/Casablanca'},
+{id:'nouakchott',n:'نواكشوط',c:'موريتانيا',lat:18.0735,lng:-15.9582,tz:'Africa/Nouakchott'},
+{id:'mogadishu',n:'مقديشو',c:'الصومال',lat:2.0469,lng:45.3182,tz:'Africa/Mogadishu'},
+{id:'djibouti',n:'جيبوتي',c:'جيبوتي',lat:11.5721,lng:43.1456,tz:'Africa/Djibouti'},
+{id:'moroni',n:'موروني',c:'جزر القمر',lat:-11.7172,lng:43.2473,tz:'Indian/Comoros'},
+{id:'abuja',n:'أبوجا',c:'نيجيريا',lat:9.0765,lng:7.3986,tz:'Africa/Lagos'},
+{id:'lagos',n:'لاغوس',c:'نيجيريا',lat:6.5244,lng:3.3792,tz:'Africa/Lagos'},
+{id:'kano',n:'كانو',c:'نيجيريا',lat:12.0022,lng:8.592,tz:'Africa/Lagos'},
+{id:'dakar',n:'داكار',c:'السنغال',lat:14.7167,lng:-17.4677,tz:'Africa/Dakar'},
+{id:'bamako',n:'باماكو',c:'مالي',lat:12.6392,lng:-8.0029,tz:'Africa/Bamako'},
+{id:'dar',n:'دار السلام',c:'تنزانيا',lat:-6.7924,lng:39.2083,tz:'Africa/Dar_es_Salaam'},
 {id:'istanbul',n:'إستانبول',c:'تركيا',lat:41.0082,lng:28.9784,tz:'Europe/Istanbul'},
+{id:'ankara',n:'أنقرة',c:'تركيا',lat:39.9334,lng:32.8597,tz:'Europe/Istanbul'},
+{id:'izmir',n:'إزمير',c:'تركيا',lat:38.4237,lng:27.1428,tz:'Europe/Istanbul'},
+{id:'karachi',n:'كراتشي',c:'باكستان',lat:24.8607,lng:67.0011,tz:'Asia/Karachi'},
+{id:'lahore',n:'لاهور',c:'باكستان',lat:31.5204,lng:74.3587,tz:'Asia/Karachi'},
+{id:'islamabad',n:'إسلام آباد',c:'باكستان',lat:33.6844,lng:73.0479,tz:'Asia/Karachi'},
+{id:'dhaka',n:'دكا',c:'بنجلاديش',lat:23.8103,lng:90.4125,tz:'Asia/Dhaka'},
+{id:'jakarta',n:'جاكرتا',c:'إندونيسيا',lat:-6.2088,lng:106.8456,tz:'Asia/Jakarta'},
+{id:'surabaya',n:'سورابايا',c:'إندونيسيا',lat:-7.2575,lng:112.7521,tz:'Asia/Jakarta'},
+{id:'kl',n:'كوالالمبور',c:'ماليزيا',lat:3.139,lng:101.6869,tz:'Asia/Kuala_Lumpur'},
+{id:'brunei',n:'بندر سري بكاوان',c:'بروناي',lat:4.9031,lng:114.9398,tz:'Asia/Brunei'},
+{id:'kabul',n:'كابول',c:'أفغانستان',lat:34.5553,lng:69.2075,tz:'Asia/Kabul'},
+{id:'tashkent',n:'طشقند',c:'أوزبكستان',lat:41.2995,lng:69.2401,tz:'Asia/Tashkent'},
+{id:'samarkand',n:'سمرقند',c:'أوزبكستان',lat:39.627,lng:66.975,tz:'Asia/Samarkand'},
+{id:'almaty',n:'ألماتي',c:'كازاخستان',lat:43.222,lng:76.8512,tz:'Asia/Almaty'},
+{id:'astana',n:'أستانا',c:'كازاخستان',lat:51.1694,lng:71.4491,tz:'Asia/Almaty'},
+{id:'dushanbe',n:'دوشنبه',c:'طاجيكستان',lat:38.5598,lng:68.787,tz:'Asia/Dushanbe'},
+{id:'bishkek',n:'بيشكيك',c:'قرغيزستان',lat:42.8746,lng:74.5698,tz:'Asia/Bishkek'},
+{id:'ashgabat',n:'عشق آباد',c:'تركمانستان',lat:37.9601,lng:58.3261,tz:'Asia/Ashgabat'},
+{id:'baku',n:'باكو',c:'أذربيجان',lat:40.4093,lng:49.8671,tz:'Asia/Baku'},
+{id:'tirana',n:'تيرانا',c:'ألبانيا',lat:41.3275,lng:19.8187,tz:'Europe/Tirane'},
+{id:'sarajevo',n:'سراييفو',c:'البوسنة',lat:43.8563,lng:18.4131,tz:'Europe/Sarajevo'},
+{id:'pristina',n:'بريشتينا',c:'كوسوفو',lat:42.6629,lng:21.1655,tz:'Europe/Belgrade'},
 {id:'london',n:'لندن',c:'بريطانيا',lat:51.5074,lng:-0.1278,tz:'Europe/London'},
-{id:'paris',n:'باريس',c:'فرنسا',lat:48.8566,lng:2.3522,tz:'Europe/Paris'}
+{id:'birmingham',n:'برمنغهام',c:'بريطانيا',lat:52.4862,lng:-1.8904,tz:'Europe/London'},
+{id:'manchester',n:'مانشستر',c:'بريطانيا',lat:53.4808,lng:-2.2426,tz:'Europe/London'},
+{id:'paris',n:'باريس',c:'فرنسا',lat:48.8566,lng:2.3522,tz:'Europe/Paris'},
+{id:'marseille',n:'مارسيليا',c:'فرنسا',lat:43.2965,lng:5.3698,tz:'Europe/Paris'},
+{id:'lyon',n:'ليون',c:'فرنسا',lat:45.764,lng:4.8357,tz:'Europe/Paris'},
+{id:'berlin',n:'برلين',c:'ألمانيا',lat:52.52,lng:13.405,tz:'Europe/Berlin'},
+{id:'frankfurt',n:'فرانكفورت',c:'ألمانيا',lat:50.1109,lng:8.6821,tz:'Europe/Berlin'},
+{id:'munich',n:'ميونخ',c:'ألمانيا',lat:48.1351,lng:11.582,tz:'Europe/Berlin'},
+{id:'amsterdam',n:'أمستردام',c:'هولندا',lat:52.3676,lng:4.9041,tz:'Europe/Amsterdam'},
+{id:'stockholm',n:'ستوكهولم',c:'السويد',lat:59.3293,lng:18.0686,tz:'Europe/Stockholm'},
+{id:'brussels',n:'بروكسل',c:'بلجيكا',lat:50.8503,lng:4.3517,tz:'Europe/Brussels'},
+{id:'vienna',n:'فيينا',c:'النمسا',lat:48.2082,lng:16.3738,tz:'Europe/Vienna'},
+{id:'newyork',n:'نيويورك',c:'أمريكا',lat:40.7128,lng:-74.006,tz:'America/New_York'},
+{id:'chicago',n:'شيكاغو',c:'أمريكا',lat:41.8781,lng:-87.6298,tz:'America/Chicago'},
+{id:'detroit',n:'ديترويت',c:'أمريكا',lat:42.3314,lng:-83.0458,tz:'America/Detroit'},
+{id:'houston',n:'هيوستن',c:'أمريكا',lat:29.7604,lng:-95.3698,tz:'America/Chicago'},
+{id:'losangeles',n:'لوس أنجلوس',c:'أمريكا',lat:34.0522,lng:-118.2437,tz:'America/Los_Angeles'},
+{id:'toronto',n:'تورونتو',c:'كندا',lat:43.6532,lng:-79.3832,tz:'America/Toronto'},
+{id:'montreal',n:'مونتريال',c:'كندا',lat:45.5017,lng:-73.5673,tz:'America/Toronto'},
+{id:'ottawa',n:'أوتاوا',c:'كندا',lat:45.4215,lng:-75.6972,tz:'America/Toronto'},
+{id:'calgary',n:'كالغاري',c:'كندا',lat:51.0447,lng:-114.0719,tz:'America/Edmonton'},
+{id:'sydney',n:'سيدني',c:'أستراليا',lat:-33.8688,lng:151.2093,tz:'Australia/Sydney'},
+{id:'melbourne',n:'ملبورن',c:'أستراليا',lat:-37.8136,lng:144.9631,tz:'Australia/Melbourne'}
 ];
 var METHODS={
  egypt:{n:'الهيئة المصرية العامة للمساحة',fajr:19.5,isha:17.5},
- umm:{n:'أم القرى — مكة المكرمة',fajr:18.5,ishaMin:90},
- mwl:{n:'رابطة العالم الإسلامي',fajr:18,isha:17},
- isna:{n:'أمريكا الشمالية (ISNA)',fajr:15,isha:15},
+ ummAlQura:{n:'أم القرى — مكة المكرمة',fajr:18.5,ishaMin:90},
  karachi:{n:'جامعة العلوم الإسلامية — كراتشي',fajr:18,isha:18},
- dubai:{n:'دبي',fajr:18.2,isha:18.2},
+ dubai:{n:'دبي — الإمارات',fajr:18.2,isha:18.2,adj:{dhuhr:3,maghrib:3}},
  kuwait:{n:'الكويت',fajr:18,isha:17.5},
- turkey:{n:'تركيا (ديانت)',fajr:18,isha:17}
+ qatar:{n:'قطر',fajr:18,ishaMin:90},
+ turkey:{n:'ديانت — تركيا',fajr:18,isha:17,adj:{sunrise:-7,dhuhr:5,asr:4,maghrib:7}},
+ morocco:{n:'المغرب — وزارة الأوقاف',fajr:19,isha:17,adj:{dhuhr:5,maghrib:5}},
+ algeria:{n:'الجزائر — وزارة الشؤون الدينية',fajr:18,isha:17},
+ tunisia:{n:'تونس — وزارة الشؤون الدينية',fajr:18,isha:18},
+ libya:{n:'ليبيا — الأوقاف',fajr:18,isha:18},
+ jordan:{n:'الأردن — وزارة الأوقاف',fajr:18,isha:18,adj:{maghrib:5}},
+ singapore:{n:'سنغافورة — MUIS',fajr:20,isha:18},
+ mwl:{n:'رابطة العالم الإسلامي',fajr:18,isha:17},
+ isna:{n:'أمريكا الشمالية — ISNA',fajr:15,isha:15},
+ kemenag:{n:'إندونيسيا — Kemenag',fajr:20,isha:18},
+ jakim:{n:'ماليزيا — JAKIM',fajr:20,isha:18},
+ france:{n:'فرنسا — UOIF',fajr:12,isha:12}
 };
+var METH_BY_COUNTRY={'مصر':'egypt','السعودية':'ummAlQura','الإمارات':'dubai','قطر':'qatar','الكويت':'kuwait','البحرين':'ummAlQura','عُمان':'ummAlQura','الأردن':'jordan','فلسطين':'jordan','لبنان':'mwl','سوريا':'mwl','العراق':'karachi','اليمن':'ummAlQura','السودان':'egypt','ليبيا':'egypt','تونس':'tunisia','الجزائر':'algeria','المغرب':'morocco','موريتانيا':'mwl','الصومال':'mwl','جيبوتي':'mwl','جزر القمر':'mwl','نيجيريا':'mwl','السنغال':'mwl','مالي':'mwl','تنزانيا':'mwl','تركيا':'turkey','باكستان':'karachi','بنجلاديش':'karachi','إندونيسيا':'kemenag','ماليزيا':'jakim','بروناي':'jakim','أفغانستان':'karachi','أوزبكستان':'karachi','كازاخستان':'karachi','طاجيكستان':'karachi','قرغيزستان':'karachi','تركمانستان':'karachi','أذربيجان':'mwl','ألبانيا':'mwl','البوسنة':'mwl','كوسوفو':'mwl','بريطانيا':'mwl','فرنسا':'france','ألمانيا':'mwl','هولندا':'mwl','السويد':'mwl','بلجيكا':'mwl','النمسا':'mwl','أمريكا':'isna','كندا':'isna','أستراليا':'mwl'};
 var NAMES={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
 var ORDER=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
 var DHIKR=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','أستغفر الله','لا حول ولا قوة إلا بالله'];
@@ -715,12 +830,14 @@ p:[
 };
 
 /* ===== state ===== */
-var S={city:'cairo',method:'egypt',night:false,font:1,vib:true,bookmark:null,
+var S={city:'cairo',method:'egypt',night:false,font:1,vib:true,bookmark:null,marks:[],
+ azan:{on:false,snd:'adhan',p:{fajr:1,dhuhr:1,asr:1,maghrib:1,isha:1}},
  tasbeeh:{d:0,t:33,c:0,r:0,tot:0},adh:{day:'',k:'morning',v:{}},hd:{k:'nawawi'}};
 function load(){try{var r=JSON.parse(localStorage.getItem(LS)||'{}');for(var k in r){if(r[k]!==undefined&&r[k]!==null)S[k]=r[k];}}catch(e){}}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
 function city(){for(var i=0;i<CITIES.length;i++){if(CITIES[i].id===S.city)return CITIES[i];}return CITIES[0];}
-function method(){return METHODS[S.method]||METHODS.egypt;}
+var METHOD_ALIAS={umm:'ummAlQura',egyptian:'egypt',makkah:'ummAlQura'};
+function method(){var k=METHOD_ALIAS[S.method]||S.method;return METHODS[k]||METHODS.egypt;}
 
 /* ===== حساب مواقيت الصلاة (خوارزمية PrayTimes) ===== */
 var D2R=Math.PI/180,R2D=180/Math.PI;
@@ -763,8 +880,8 @@ function computeUTC(y,m,d,lat,lng,M){
  t.asr=asrTime(13/24);
  t.maghrib=angleTime(0.833,18/24,false)+1/60;
  t.isha=M.ishaMin?(t.maghrib+M.ishaMin/60):angleTime(M.isha,18/24,false);
- var out={};
- for(var k in t){out[k]=fixH(t[k]-lng/15);}
+ var out={},adj=M.adj||{};
+ for(var k in t){out[k]=fixH(t[k]-lng/15+((adj[k]||0)/60));}
  return out;
 }
 function cityToday(c){
@@ -910,18 +1027,27 @@ function renderToday(){
   pills+='<div class="pill'+(on?' on':'')+'"><span>'+NAMES[k]+'</span><b>'+fmtT(n.today[k],c.tz)+'</b></div>';
  }
  document.getElementById('todayPills').innerHTML=pills;
- var b=S.bookmark;
- if(b){
+ var mk=latestMark(),b=S.bookmark;
+ if(mk){
+  var m2=surahMeta(mk.s);
+  document.getElementById('bookChip').textContent='سورة '+m2[1];
+  document.getElementById('bookTitle').textContent='كمّل من سورة '+m2[1]+' — آية '+arNum(mk.a);
+  document.getElementById('bookSub').textContent='علامتك محفوظة على جهازك · '+((S.marks||[]).length)+' علامة';
+  document.getElementById('bookBtn').setAttribute('data-s',mk.s);
+  document.getElementById('bookBtn').setAttribute('data-a',mk.a);
+ }else if(b){
   var m=surahMeta(b.s);
   document.getElementById('bookChip').textContent='سورة '+m[1];
   document.getElementById('bookTitle').textContent='كمّل من سورة '+m[1];
   document.getElementById('bookSub').textContent='محفوظ على جهازك · '+m[2]+' آية';
   document.getElementById('bookBtn').setAttribute('data-s',b.s);
+  document.getElementById('bookBtn').removeAttribute('data-a');
  }else{
   document.getElementById('bookChip').textContent='جديد';
   document.getElementById('bookTitle').textContent='ابدأ من فهرس السور';
   document.getElementById('bookSub').textContent='القرآن الكريم كامل — أوفلاين بعد أول تحميل';
   document.getElementById('bookBtn').removeAttribute('data-s');
+  document.getElementById('bookBtn').removeAttribute('data-a');
  }
  adhCard('morning','cntMorning','barMorning');
  adhCard('evening','cntEvening','barEvening');
@@ -947,6 +1073,7 @@ function tick(){
  var pc=Math.max(0,Math.min(100,e/span*100));
  var bar=document.getElementById('heroBar');
  if(bar)bar.style.width=pc+'%';
+ azanCheck(now);
 }
 /* ===== المواقيت ===== */
 function renderTimes(){
@@ -983,13 +1110,13 @@ function fillSurahs(q){
  document.getElementById('surahList').innerHTML=html||'<div class="tiny muted" style="padding:14px 0">مفيش سورة بالاسم ده</div>';
 }
 var rdSurah=0;
-function openSurah(n){
+function openSurah(n,at){
  rdSurah=n;
  var m=surahMeta(n);
  document.getElementById('rdTitle').innerHTML='سورة '+m[1]+'<small>'+(m[3]==='م'?'مكية':'مدنية')+' · <bdi dir="ltr">'+arNum(m[2])+'</bdi> آية</small>';
  document.getElementById('rdBody').innerHTML='<div class="basmala">جاري تحميل النص…</div>';
  document.getElementById('reader').className='reader on';
- document.getElementById('reader').scrollTop=0;
+ document.getElementById('rdBody').scrollTop=0;
  loadQuran(function(d){
   if(!d){document.getElementById('rdBody').innerHTML='<div class="basmala">تعذّر تحميل نص القرآن</div><div class="tiny muted" style="text-align:center">افتح النت مرة واحدة عشان الملف يتحمّل ويتكاش أوفلاين.</div>';return;}
   var s=null;
@@ -999,12 +1126,59 @@ function openSurah(n){
   if(n!==1&&n!==9)h+='<div class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>';
   h+='<div class="mushaf">';
   for(var j=0;j<s.a.length;j++){
-   h+=s.a[j]+' <span class="an">'+arNum(j+1)+'</span> ';
+   h+='<span class="ay" data-a="'+(j+1)+'">'+s.a[j]+' <span class="an">'+arNum(j+1)+'</span> </span>';
   }
   h+='</div><div class="rd-nav"><button data-go="'+(n>1?n-1:0)+'">‹ السابقة</button><button data-go="'+(n<114?n+1:0)+'">التالية ›</button></div>';
   document.getElementById('rdBody').innerHTML=h;
+  if(at)setTimeout(function(){goAyah(at);},60);
  });
  S.bookmark={s:n,at:Date.now()};save();
+}
+function goAyah(a){
+ var sc=document.getElementById('rdBody'),el=sc.querySelector('.ay[data-a="'+a+'"]');
+ if(!el)return;
+ var rt=sc.getBoundingClientRect().top,et=el.getBoundingClientRect().top;
+ sc.scrollTop=sc.scrollTop+(et-rt)-110;
+ var prev=document.querySelectorAll('#rdBody .ay.on');
+ for(var i=0;i<prev.length;i++)prev[i].className='ay';
+ el.className='ay on';
+ clearTimeout(goAyah._t);goAyah._t=setTimeout(function(){if(el)el.className='ay';},3400);
+}
+function curAyah(){
+ var sc=document.getElementById('rdBody'),els=sc.querySelectorAll('.ay');
+ if(!els.length)return 1;
+ var rt=sc.getBoundingClientRect().top,mid=rt+sc.clientHeight*0.42,best=1,bd=1e9;
+ for(var i=0;i<els.length;i++){var b=els[i].getBoundingClientRect(),c=(b.top+b.bottom)/2,d=Math.abs(c-mid);
+  if(d<bd){bd=d;best=+els[i].getAttribute('data-a');}}
+ return best;
+}
+function latestMark(){
+ var ms=S.marks||[];if(!ms.length)return null;var m=ms[0];
+ for(var i=1;i<ms.length;i++){if(ms[i].t>m.t)m=ms[i];}
+ return m;
+}
+function markHere(){
+ if(!rdSurah)return;
+ var a=curAyah();
+ if(!S.marks)S.marks=[];
+ var f=-1;
+ for(var i=0;i<S.marks.length;i++){if(S.marks[i].s===rdSurah){f=i;break;}}
+ var rec={s:rdSurah,a:a,t:Date.now()};
+ if(f>=0)S.marks[f]=rec;else S.marks.unshift(rec);
+ if(S.marks.length>20)S.marks.length=20;
+ S.bookmark={s:rdSurah,at:Date.now()};
+ save();renderToday();goAyah(a);
+ toast('تم التعليم: سورة '+surahMeta(rdSurah)[1]+' · آية '+arNum(a));
+}
+function openMarks(){
+ var ms=S.marks||[];
+ var h='<h4>علامات القراءة <span>'+ms.length+' علامة</span></h4>';
+ if(!ms.length)h+='<div class="tiny muted" style="padding:14px 2px;line-height:1.8">لسه مفيش علامات. افتح سورة واضغط أيقونة العلامة فوق، وهترجع لنفس الآية في أي وقت.</div>';
+ for(var i=0;i<ms.length;i++){
+  var m=ms[i],sm=surahMeta(m.s);
+  h+='<div class="opt" data-jump="'+m.s+':'+m.a+'"><span>سورة '+sm[1]+' — آية '+arNum(m.a)+'</span><span class="v" data-del="'+i+'">حذف ×</span></div>';
+ }
+ panel.innerHTML=h;sheet.className='sheet on';
 }
 function closeReader(){document.getElementById('reader').className='reader';renderQuran();}
 
@@ -1172,16 +1346,150 @@ function openSettings(){
  h+='<div class="opt"><span>حجم الخط</span><span class="fsz"><button data-f="0" class="'+(S.font===0?'on':'')+'">ص</button><button data-f="1" class="'+(S.font===1?'on':'')+'">م</button><button data-f="2" class="'+(S.font===2?'on':'')+'">ك</button></span></div>';
  h+='<div class="opt" data-act="vib"><span>اهتزاز المسبحة</span><span class="sw'+(S.vib?' on':'')+'"></span></div>';
  h+='<div class="opt"><span>حفظ آخر موضع</span><span class="v">'+(S.bookmark?('سورة '+surahMeta(S.bookmark.s)[1]):'لسه مفيش')+'</span></div>';
+ h+='<div class="opt" data-act="azan"><span>تنبيه الأذان</span><span class="sw'+(S.azan.on?' on':'')+'"></span></div>';
+ h+='<div class="opt" data-act="azanP"><span>الصلوات</span><span class="v">'+azanPrayersTxt()+' ‹</span></div>';
+ h+='<div class="opt" data-act="azanS"><span>الصوت</span><span class="v">'+((S.azan.snd==='adhan')?'تنبيه صوتي بالصلاة ‹':'إشعار صامت ‹')+'</span></div>';
+ if(typeof Notification!=='undefined'&&Notification.permission==='default')
+  h+='<div class="opt" data-act="perm"><span>اسمح بالإشعارات</span><span class="v">مطلوب للإشعار ‹</span></div>';
+ h+='<div class="opt" data-act="push"><span>إشعار الأذان والتطبيق مقفول</span><span class="v">'+(pushState())+' ‹</span></div>';
+ h+='<div class="tiny muted" style="line-height:1.75;padding:6px 2px 0">التنبيه جوه التطبيق بيشتغل والتطبيق مفتوح. للإشعار والتطبيق مقفول: شغّل سيرفر البوش (خطوات النشر) من غير أي حاجة تانية.</div>';
  h+='<div style="margin-top:14px;text-align:center" class="tiny muted">محراب v'+VERSION+' · تطوير Our Goal — 01229080711</div>';
  panel.innerHTML=h;sheet.className='sheet on';
 }
+function pushState(){return (S.push&&S.push.on)?'متصل':'مقفول';}
+function urlB64ToUint8Array(b64){
+ var padding='='.repeat((4-b64.length%4)%4);
+ var base64=(b64+padding).replace(/-/g,'+').replace(/_/g,'/');
+ var raw=atob(base64),out=new Uint8Array(raw.length);
+ for(var i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);
+ return out;
+}
+function pushToggle(){
+ if(S.push&&S.push.on){
+  var ep=S.push.endpoint;
+  (async function(){
+   try{var reg=await navigator.serviceWorker.ready;var sub=await reg.pushManager.getSubscription();
+    if(sub){if(PUSH_URL)await fetch(PUSH_URL+'/unsubscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}).catch(function(){});await sub.unsubscribe();}
+   }catch(e){}
+   S.push={on:false};save();toast('اتقفل إشعار الأذان');openSettings();
+  })();
+  return;
+ }
+ if(!PUSH_URL){toast('لسه محتاج رابط السيرفر — راجع خطوات النشر');return;}
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)||typeof Notification==='undefined'){toast('المتصفح مش بيدعم إشعارات البوش');return;}
+ (async function(){
+  try{
+   var perm=await Notification.requestPermission();
+   if(perm!=='granted'){toast('الإذن مرفوض — الإشعار محتاج إذن من المتصفح');openSettings();return;}
+   var reg=await navigator.serviceWorker.ready;
+   var v=await (await fetch(PUSH_URL+'/vapid')).json();
+   var sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToUint8Array(v.key)});
+   var j=sub.toJSON(),c=city(),pr=[];
+   for(var k in S.azan.p){if(S.azan.p[k])pr.push(k);}
+   var body={endpoint:j.endpoint,keys:{p256dh:j.keys.p256dh,auth:j.keys.auth},city:c.n,country:c.c,lat:c.lat,lng:c.lng,tz:c.tz,method:(S.method||'mwl'),prayers:pr};
+   var r=await (await fetch(PUSH_URL+'/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})).json();
+   if(r&&r.ok){S.push={on:true,endpoint:j.endpoint};save();toast('تم تشغيل إشعار الأذان');}
+   else toast('السيرفر رفض الاشتراك');
+  }catch(e){toast('مقدرتش أسجل الاشتراك');}
+  openSettings();
+ })();
+}
+function azanPrayersTxt(){
+ var p=S.azan.p||{},n=0;
+ for(var k in p){if(p[k])n++;}
+ return n===5?'الخمس':(n?arNum(n)+' صلوات':'مقفولة');
+}
+function openAzanPrayers(){
+ var p=S.azan.p||{},h='<h4>صلوات التنبيه <span>'+azanPrayersTxt()+'</span></h4>';
+ var ks=['fajr','dhuhr','asr','maghrib','isha'];
+ for(var i=0;i<ks.length;i++){
+  var k=ks[i];
+  h+='<div class="opt" data-ap="'+k+'"><span>'+NAMES[k]+'</span><span class="sw'+(p[k]?' on':'')+'"></span></div>';
+ }
+ panel.innerHTML=h;sheet.className='sheet on';
+}
+function openAzanSound(){
+ var h='<h4>صوت التنبيه</h4>';
+ h+='<div class="opt'+(S.azan.snd==='silent'?' on':'')+'" data-as="silent"><span>إشعار صامت</span><span class="v">من غير صوت</span></div>';
+ h+='<div class="opt'+(S.azan.snd==='adhan'?' on':'')+'" data-as="adhan"><span>تنبيه صوتي بالصلاة</span><span class="v">«حان الآن موعد أذان …»</span></div>';
+ h+='<div class="tiny muted" style="line-height:1.75;padding:8px 2px 0">٥ ملفات صوت جوه التطبيق (واحد لكل صلاة)، بتشتغل أوفلاين من غير نت.</div>';
+ panel.innerHTML=h;sheet.className='sheet on';
+}
+function azanAudioEl(k){
+ var key=AZAN_FILES[k]?k:'maghrib';
+ if(!azanAudio[key]){azanAudio[key]=new Audio(AZAN_FILES[key]);azanAudio[key].preload='auto';}
+ return azanAudio[key];
+}
+function playAdhan(k){
+ try{
+  var a=azanAudioEl(k);a.currentTime=0;
+  var p=a.play();
+  if(p&&p.catch)p.catch(function(){toast('المتصفح منع الصوت — اضغط على الشاشة وجرّب تاني');});
+ }catch(e){}
+}
+function azanFire(k){
+ var c=city(),t=timesFor(c,dayTimes(0).y,dayTimes(0).m,dayTimes(0).d);
+ var bar=document.getElementById('azanBar'),tx=document.getElementById('azanTxt');
+ if(bar&&tx){tx.textContent='حان الآن موعد أذان '+NAMES[k]+' — '+fmtT(t[k],c.tz);bar.className='on';
+  clearTimeout(azanFire._b);azanFire._b=setTimeout(function(){bar.className='';},120000);}
+ if(typeof Notification!=='undefined'&&Notification.permission==='granted'){
+  try{new Notification('حان الآن موعد أذان '+NAMES[k],{body:fmtT(t[k],c.tz)+' · '+c.n,icon:'icon-192.png',tag:'azan-'+k});}catch(e){}
+ }
+ if((S.azan.snd||'adhan')==='adhan')playAdhan(k);
+}
+function azanCheck(now){
+ if(!S.azan||!S.azan.on)return;
+ var c=city(),dt=cityToday(c),t=timesFor(c,dt.y,dt.m,dt.d),day=dt.y+'-'+dt.m+'-'+dt.d;
+ if(S.azan.day!==day){S.azan.day=day;save();}
+ for(var i=0;i<ORDER.length;i++){
+  var k=ORDER[i];if(k==='sunrise')continue;
+  if(!S.azan.p||!S.azan.p[k])continue;
+  var d=now-t[k];
+  if(d>=0&&d<90000&&S.azan.last!==day+':'+k){S.azan.last=day+':'+k;save();azanFire(k);return;}
+ }
+}
 function openCities(){
- var h='<h4>اختر المدينة <span>'+CITIES.length+' مدينة</span></h4>';
- h+='<div class="search" style="margin-bottom:6px"><input id="citySearch" placeholder="ابحث عن مدينة"></div><div id="cityList"></div>';
+ var h='<h4>اختر المدينة <span>'+CITIES.length+' مدينة · '+countryCount()+' دولة</span></h4>';
+ h+='<div class="opt" id="geoBtn"><span>📍 حدد موقعي</span><span class="v" id="geoV">أقرب مدينة ليك</span></div>';
+ h+='<div class="search" style="margin:8px 0 6px"><input id="citySearch" placeholder="ابحث باسم المدينة أو الدولة"></div><div id="cityList"></div>';
  panel.innerHTML=h;
  sheet.className='sheet on';
  fillCities('');
  document.getElementById('citySearch').oninput=function(){fillCities(this.value);};
+ document.getElementById('geoBtn').onclick=geoPick;
+}
+function countryCount(){var o={},n=0;for(var i=0;i<CITIES.length;i++){if(!o[CITIES[i].c]){o[CITIES[i].c]=1;n++;}}return n;}
+function pickCity(id){
+ for(var i=0;i<CITIES.length;i++){
+  if(CITIES[i].id!==id)continue;
+  S.city=id;
+  var m=METH_BY_COUNTRY[CITIES[i].c];
+  if(m&&METHODS[m])S.method=m;
+  save();renderTimes();renderToday();
+  return CITIES[i];
+ }
+ return null;
+}
+function distBetween(la1,lo1,la2,lo2){
+ var R=6371,dLa=(la2-la1)*Math.PI/180,dLo=(lo2-lo1)*Math.PI/180;
+ var a=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(la1*Math.PI/180)*Math.cos(la2*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
+ return 2*R*Math.asin(Math.min(1,Math.sqrt(a)));
+}
+function geoPick(){
+ var v=document.getElementById('geoV');
+ if(!navigator.geolocation){if(v)v.textContent='المتصفح مش بيدعم الموقع';return;}
+ if(v)v.textContent='جاري التحديد…';
+ navigator.geolocation.getCurrentPosition(function(p){
+  var best=null,bd=1e9;
+  for(var i=0;i<CITIES.length;i++){var d=distBetween(p.coords.latitude,p.coords.longitude,CITIES[i].lat,CITIES[i].lng);if(d<bd){bd=d;best=CITIES[i];}}
+  if(!best){if(v)v.textContent='معرفتش أحدد';return;}
+  pickCity(best.id);closeSheet();toast('تم اختيار '+best.n+' — '+best.c);
+ },function(){ if(v)v.textContent='محتاج إذن الموقع'; },{timeout:9000,maximumAge:600000});
+}
+function toast(t){
+ var e=document.getElementById('toast');if(!e)return;
+ e.textContent=t;e.className='on';
+ clearTimeout(toast._t);toast._t=setTimeout(function(){e.className='';},2300);
 }
 function fillCities(q){
  var html='',last='';
@@ -1243,15 +1551,17 @@ document.getElementById('surahList').addEventListener('click',function(e){
 document.getElementById('qSearch').oninput=function(){fillSurahs(this.value.trim());};
 document.getElementById('lrOpen').onclick=function(){openSurah(+this.getAttribute('data-s'));};
 document.getElementById('bookBtn').onclick=function(){
- var s=this.getAttribute('data-s');
- if(s)openSurah(+s);else go('quran');
+ var s=this.getAttribute('data-s'),a=this.getAttribute('data-a');
+ if(s)openSurah(+s,a?+a:0);else go('quran');
 };
 document.getElementById('rdBack').onclick=closeReader;
+document.getElementById('azanClose').onclick=function(){document.getElementById('azanBar').className='';};
 document.getElementById('rdBody').addEventListener('click',function(e){
  var b=e.target.closest('[data-go]');if(!b)return;
  var n=+b.getAttribute('data-go');if(n>0)openSurah(n);
 });
-document.getElementById('rdBook').onclick=function(){S.bookmark={s:rdSurah,at:Date.now()};save();this.style.background='var(--gold)';var el=this;setTimeout(function(){el.style.background='';},700);};
+document.getElementById('rdBook').onclick=function(){markHere();this.style.background='var(--gold)';var el=this;setTimeout(function(){el.style.background='';},700);};
+document.getElementById('rdMarks').onclick=openMarks;
 document.getElementById('qStart').onclick=startCompass;
 document.getElementById('tapCircle').onclick=tapTasbeeh;
 document.getElementById('dhRow').addEventListener('click',function(e){
@@ -1264,7 +1574,7 @@ document.getElementById('scr-tasbeeh').addEventListener('click',function(e){
 document.getElementById('tReset').onclick=function(){S.tasbeeh={d:S.tasbeeh.d,t:S.tasbeeh.t,c:0,r:0,tot:0};save();renderTasbeeh();};
 panel.addEventListener('click',function(e){
  var t=e.target.closest('[data-city]');
- if(t){S.city=t.getAttribute('data-city');save();closeSheet();renderTimes();renderToday();return;}
+ if(t){pickCity(t.getAttribute('data-city'));closeSheet();return;}
  var m=e.target.closest('[data-m]');
  if(m){S.method=m.getAttribute('data-m');save();closeSheet();renderTimes();renderToday();return;}
  var f=e.target.closest('[data-f]');
@@ -1276,7 +1586,21 @@ panel.addEventListener('click',function(e){
   else if(act==='method')openMethods();
   else if(act==='night'){S.night=!S.night;save();setNight();openSettings();}
   else if(act==='vib'){S.vib=!S.vib;save();openSettings();}
+  else if(act==='azan'){S.azan.on=!S.azan.on;save();openSettings();
+   if(S.azan.on&&typeof Notification!=='undefined'&&Notification.permission==='default'){try{Notification.requestPermission();}catch(e){}}}
+  else if(act==='azanP')openAzanPrayers();
+  else if(act==='azanS')openAzanSound();
+  else if(act==='perm'){try{Notification.requestPermission().then(function(){openSettings();});}catch(e){}}
+  else if(act==='push'){pushToggle();}
  }
+ var ap=e.target.closest('[data-ap]');
+ if(ap){var k2=ap.getAttribute('data-ap');S.azan.p[k2]=S.azan.p[k2]?0:1;save();openAzanPrayers();return;}
+ var as=e.target.closest('[data-as]');
+ if(as){S.azan.snd=as.getAttribute('data-as');save();openAzanSound();if(S.azan.snd==='adhan')playAdhan();return;}
+ var del=e.target.closest('[data-del]');
+ if(del){var i2=+del.getAttribute('data-del');S.marks.splice(i2,1);save();renderToday();openMarks();return;}
+ var jp=e.target.closest('[data-jump]');
+ if(jp){var pa=jp.getAttribute('data-jump').split(':');closeSheet();openSurah(+pa[0],+pa[1]);return;}
 });
 sheet.addEventListener('click',function(e){if(e.target===sheet)closeSheet();});
 /* ===== تثبيت التطبيق ===== */
@@ -1302,6 +1626,9 @@ document.getElementById('installBtn').onclick=doInstall;
 document.getElementById('instBannerBtn').onclick=doInstall;
 
 
+/* ===== رابط سيرفر إشعارات الأذان (Cloudflare Worker) ===== */
+var PUSH_URL='';   /* ← حط هنا رابط الـ Worker بعد النشر، مثال: https://mihrab-push.xxxx.workers.dev */
+
 /* ===== الراديو ===== */
 var RADIO=[
  {id:'eg',    n:'إذاعة القرآن الكريم — مصر',      u:'https://stream.radiojar.com/8s5u5tpdtwzuv', g:'quran'},
@@ -1322,7 +1649,8 @@ var RADIO=[
 var RGROUPS=[{k:'quran',n:'القرآن الكريم'},{k:'reciter',n:'القراء'},{k:'more',n:'تفسير وقصص'}];
 var ICO_PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
 var ICO_PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
-var audioEl=null,rdState={id:null,playing:false,err:false},rdWatch=null;
+var AZAN_FILES={fajr:'azan-fajr.mp3',dhuhr:'azan-dhuhr.mp3',asr:'azan-asr.mp3',maghrib:'azan-maghrib.mp3',isha:'azan-isha.mp3'};
+var azanAudio={},audioEl=null,rdState={id:null,playing:false,err:false},rdWatch=null;
 function radioById(id){for(var i=0;i<RADIO.length;i++){if(RADIO[i].id===id)return RADIO[i];}return null;}
 function radioEl(){
  if(audioEl)return audioEl;
