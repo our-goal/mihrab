@@ -1,6 +1,6 @@
 /* محراب — Service Worker
    نسخة الكاش تتحرك مع كل تحديث للملفات */
-var CACHE = 'mihrab-v1.4.7';
+var CACHE = 'mihrab-v1.5.0';
 var CORE = [
   './',
   './index.html',
@@ -28,6 +28,9 @@ var CORE = [
   './azan-maghrib.mp3',
   './azan-isha.mp3'
 ];
+
+/* نطاقات خارجية بنكاشها: التفسير والتلاوات */
+var REMOTE = ['api.alquran.cloud', 'cdn.mp3quran.net'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
@@ -68,13 +71,45 @@ self.addEventListener('notificationclick', function (e) {
   }));
 });
 
+/* طلب من الصفحة: نزّل ملف صوت في الكاش للاستماع أوفلاين */
+self.addEventListener('message', function (e) {
+  var d = e.data || {};
+  if (d.type === 'cache-audio' && d.url) {
+    e.waitUntil(caches.open(CACHE).then(function (c) {
+      return c.match(d.url).then(function (hit) {
+        if (hit) return null;
+        return c.add(d.url).catch(function () { return null; });
+      });
+    }));
+  }
+});
+
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url;
   try { url = new URL(req.url); } catch (err) { return; }
+
+  /* التفسير والتلاوات: كاش أولًا، وبعدها الشبكة */
+  if (url.origin !== location.origin) {
+    if (REMOTE.indexOf(url.hostname) < 0) return;
+    e.respondWith(
+      caches.open(CACHE).then(function (c) {
+        return c.match(req, { ignoreSearch: true }).then(function (hit) {
+          if (hit) return hit;
+          return fetch(req).then(function (res) {
+            if (res && res.status === 200 && req.destination !== 'audio') {
+              c.put(req, res.clone());
+            }
+            return res;
+          });
+        });
+      })
+    );
+    return;
+  }
+
   /* البث الخارجي (الراديو) مايتعترضش ولا يتخزن — ملفات الأذان محلية وبتتكاش */
-  if (url.origin !== location.origin) return;
   if (req.headers.get('range') && req.destination !== 'audio') return;
 
   e.respondWith(
