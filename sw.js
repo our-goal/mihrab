@@ -1,6 +1,6 @@
 /* محراب — Service Worker
    نسخة الكاش تتحرك مع كل تحديث للملفات */
-var CACHE = 'mihrab-v1.5.0';
+var CACHE = 'mihrab-v1.7.0';
 var CORE = [
   './',
   './index.html',
