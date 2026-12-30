@@ -22,16 +22,17 @@
 html,body{margin:0;padding:0}
 :root{
  --deep:#0B2138; --navy:#133A63; --gold:#F8B72B; --ivory:#FBF6EA;
- --ink:#13293F; --mute:#7C8B9C; --line:#E6EBF0; --card:#fff; --bg:var(--ivory);
- --fs:16px;
+ --ink:#14304D; --mute:#8A7B60; --line:#EADDC2; --card:#FFFDF6; --bg:#F8F0DE;
+ --fs:16px; --k:1;
 }
 body{
- background:var(--bg);color:var(--ink);
+ background:var(--bg);background-image:radial-gradient(120% 42% at 50% 0,rgba(248,183,43,.10),rgba(248,183,43,0) 62%);
+ background-repeat:no-repeat;color:var(--ink);
  font-family:"Cairo","Segoe UI",Tahoma,sans-serif;font-size:var(--fs);
  line-height:1.6;padding-bottom:92px;
  -webkit-font-smoothing:antialiased;
 }
-body.night{--bg:#081A2C;--card:#102E4C;--ink:#F1F6FB;--mute:#93A9BF;--line:#1C3D5E}
+body.night{--bg:#081A2C;--card:#102E4C;--ink:#F1F6FB;--mute:#93A9BF;--line:#1C3D5E;background-image:none}
 h1,h2,h3,h4{margin:0;font-weight:700}
 b{font-weight:700}
 img{display:block}
@@ -253,7 +254,7 @@ body.night .pt .tm{color:var(--ivory)}
 .pbar{height:4px;border-radius:3px;background:rgba(19,58,99,.10);margin:10px 16px 0;overflow:hidden}
 .pbar i{display:block;height:100%;background:var(--gold);border-radius:3px;transition:width .3s}
 .dk{padding:14px}
-.dk .txt{font-family:"Amiri",serif;font-size:16px;line-height:2;color:var(--ink)}
+.dk .txt{font-family:"Amiri",serif;font-size:calc(16px * var(--k));line-height:2;color:var(--ink)}
 .dk .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;
  padding-top:9px;border-top:1px solid var(--line)}
 .dk .src{font-size:10.5px;color:var(--mute)}
@@ -267,7 +268,7 @@ body.night .pt .tm{color:var(--ivory)}
 .hd .lb b{font-family:"Amiri",serif;font-size:15px;color:var(--navy)}
 body.night .hd .lb b{color:var(--gold)}
 .hd .lb span{font-size:10px;color:var(--mute)}
-.hd .mt{font-family:"Amiri",serif;font-size:16px;line-height:2}
+.hd .mt{font-family:"Amiri",serif;font-size:calc(16px * var(--k));line-height:2}
 .hd .tk{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:11px;color:#B0790F;font-weight:700}
 .hd .sr{margin-top:4px;font-size:10px;color:var(--mute)}
 .hd .sr a{color:var(--mute);text-decoration:underline}
@@ -307,9 +308,9 @@ body.night .tstat b{color:var(--gold)}
 .rd-hdr .ttl{flex:1;font-family:"Amiri",serif;font-size:17px;line-height:1.3}
 .rd-hdr .ttl small{display:block;font-size:10px;color:rgba(255,248,232,.6);font-family:"Cairo",sans-serif}
 .rd-body{flex:1;overflow-y:auto;padding:18px 16px 40px}
-.basmala{font-family:"Uthmanic HAFS","Amiri",serif;font-size:19px;text-align:center;color:var(--navy);margin:6px 0 14px}
+.basmala{font-family:"Uthmanic HAFS","Amiri",serif;font-size:calc(19px * var(--k));text-align:center;color:var(--navy);margin:6px 0 14px}
 body.night .basmala{color:var(--gold)}
-.mushaf{font-family:"Uthmanic HAFS","Amiri",serif;font-size:24px;line-height:2.12;padding:0 8px;text-align:justify;direction:rtl}
+.mushaf{font-family:"Uthmanic HAFS","Amiri",serif;font-size:calc(24px * var(--k));line-height:2.12;padding:0 8px;text-align:justify;direction:rtl}
 .pgsep{display:flex;align-items:center;gap:8px;margin:18px 0 10px;font-family:"Cairo",sans-serif}
 .pgsep:before,.pgsep:after{content:"";flex:1;height:1px;background:rgba(19,58,99,.16)}
 .pgsep span{background:rgba(19,58,99,.06);border-radius:9px;padding:3px 10px;color:var(--navy);font-weight:700;font-size:10.5px;letter-spacing:.2px}
@@ -327,6 +328,27 @@ body.night #rdPos{background:rgba(248,183,43,.08);color:var(--gold);border-botto
 .mushaf .ay.on{background:rgba(248,183,43,.26);box-shadow:0 0 0 5px rgba(248,183,43,.26)}
 .mushaf .an{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
  border-radius:50%;border:1px solid var(--gold);color:#B0790F;font-size:11px;margin:0 3px;vertical-align:middle}
+.mpage{position:relative;background:var(--card);border:1px solid rgba(176,121,15,.42);border-radius:9px;
+ margin:0 0 12px;padding:15px 12px 12px;box-shadow:0 6px 18px rgba(11,33,56,.07)}
+.mpage:before{content:'';position:absolute;inset:5px;border:1px solid rgba(176,121,15,.22);border-radius:6px;pointer-events:none}
+.mc{position:absolute;width:22px;height:22px;pointer-events:none;opacity:.95;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cg fill='none' stroke='%23A8720C' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M1.5 25.5V9.5A8 8 0 019.5 1.5h16'/%3E%3Cpath d='M5.5 25.5V11A5.5 5.5 0 0111 5.5h14.5'/%3E%3C/g%3E%3Ccircle cx='4.6' cy='4.6' r='1.5' fill='%23A8720C'/%3E%3C/svg%3E") center/contain no-repeat}
+.mc.tl{top:6px;right:6px;transform:scaleX(-1)}
+.mc.tr{top:6px;left:6px}
+.mc.bl{bottom:6px;right:6px;transform:scale(-1,-1)}
+.mc.br{bottom:6px;left:6px;transform:scaleY(-1)}
+.mpageHead{display:flex;align-items:center;justify-content:space-between;font-family:"Cairo",sans-serif;
+ font-size:9.5px;font-weight:700;color:#A8720C;letter-spacing:.2px;padding:0 22px 7px;
+ border-bottom:1px solid rgba(176,121,15,.20);margin-bottom:10px}
+.mpage .mushaf{padding:0 3px}
+.basBan{text-align:center;margin:0 0 8px}
+.basBan .basmala{display:inline-block;margin:0;padding:3px 20px;border:1px solid rgba(176,121,15,.30);border-radius:16px}
+.mushaf .an{background:rgba(248,183,43,.16)}
+body.night .mpage{border-color:rgba(248,183,43,.32);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+body.night .mpage:before{border-color:rgba(248,183,43,.16)}
+body.night .mpageHead{color:var(--gold);border-bottom-color:rgba(248,183,43,.18)}
+body.night .basBan .basmala{border-color:rgba(248,183,43,.26)}
+body.night .mc{filter:brightness(1.8) saturate(1.15)}
 .rd-nav{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
 .rd-nav button{flex:1;height:44px;border-radius:12px;background:var(--card);color:var(--navy);font-weight:700;font-size:13px;
  box-shadow:0 4px 14px rgba(11,33,56,.06)}
@@ -347,6 +369,9 @@ body.night .panel h4{color:var(--gold)}
 .fsz{display:flex;gap:4px}
 .fsz button{width:32px;height:28px;border-radius:8px;background:rgba(19,58,99,.07);font-size:11px;font-weight:700;color:var(--mute)}
 .fsz button.on{background:var(--gold);color:var(--deep)}
+.fsprev{margin:2px 0 12px;padding:11px 12px;border-radius:12px;background:rgba(19,58,99,.05);
+ font-family:"Amiri",serif;font-size:calc(17px * var(--k));line-height:1.95;color:var(--navy);text-align:center}
+body.night .fsprev{background:rgba(248,183,43,.09);color:var(--gold)}
 
 /* bottom nav */
 .bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:0 10px 10px;pointer-events:none}
@@ -365,7 +390,7 @@ body.night .tab.on{color:var(--gold)}
 .sal{display:none;align-items:center;gap:10px;margin:12px 16px 0;padding:11px 14px;border-radius:14px;
  background:linear-gradient(158deg,#1B4776,#0B2138);color:var(--ivory);box-shadow:0 8px 22px rgba(11,33,56,.18)}
 .sal.on{display:flex}
-.sal b{flex:1;font-family:"Amiri",serif;font-weight:400;font-size:15px;color:var(--gold);line-height:1.7}
+.sal b{flex:1;font-family:"Amiri",serif;font-weight:400;font-size:calc(15px * var(--k));color:var(--gold);line-height:1.7}
 .sal button{flex:none;padding:7px 11px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-size:11.5px;font-weight:700}
 #prayedBar{position:fixed;left:12px;right:12px;bottom:86px;z-index:75;display:none;align-items:center;gap:8px;
  background:linear-gradient(158deg,#1B4776,#0B2138);color:#fff;border-radius:16px;padding:12px 14px;
@@ -383,15 +408,15 @@ body.night .rd-tools{background:rgba(248,183,43,.07);border-bottom-color:rgba(24
  font-size:11.5px;font-weight:700;white-space:nowrap}
 body.night .rd-tools button{background:rgba(248,183,43,.12);color:var(--gold)}
 .rd-tools button.on{background:var(--gold);color:#0B2138}
-.mushaf .tf{display:block;font-family:"Cairo",sans-serif;font-size:13px;line-height:1.95;text-align:right;
+.mushaf .tf{display:block;font-family:"Cairo",sans-serif;font-size:calc(13px * var(--k));line-height:1.95;text-align:right;
  color:var(--mute);background:rgba(19,58,99,.05);border-right:3px solid var(--gold);border-radius:9px;
  padding:9px 11px;margin:7px 0 12px}
 body.night .mushaf .tf{background:rgba(248,183,43,.07)}
-.tfnote{font-family:"Cairo",sans-serif;font-size:12px;color:var(--mute);text-align:center;padding:8px 0}
+.tfnote{font-family:"Cairo",sans-serif;font-size:calc(12px * var(--k));color:var(--mute);text-align:center;padding:8px 0}
 .nmc{padding:13px 15px}
-.nmc b{display:block;font-family:"Amiri",serif;font-size:20px;font-weight:700;color:var(--navy);line-height:1.5}
+.nmc b{display:block;font-family:"Amiri",serif;font-size:calc(20px * var(--k));font-weight:700;color:var(--navy);line-height:1.5}
 body.night .nmc b{color:var(--gold)}
-.nmc p{margin:5px 0 0;font-size:12.5px;line-height:1.9;color:var(--ink);opacity:.92}
+.nmc p{margin:5px 0 0;font-size:calc(12.5px * var(--k));line-height:1.9;color:var(--ink);opacity:.92}
 .khg{padding:16px}
 .khg .big{font-family:"Amiri",serif;font-size:23px;color:var(--navy);text-align:center;line-height:1.6}
 body.night .khg .big{color:var(--gold)}
@@ -454,9 +479,9 @@ body.night .mood button .av{background:rgba(248,183,43,.12);color:var(--gold)}
 .tsb:active{transform:scale(.985)}
 .tsbSvg{width:100%;height:100%;display:block}
 #tsbRing{transform-origin:160px 160px;transition:transform .26s cubic-bezier(.34,1.28,.52,1)}
-.bd{fill:url(#bgOff);stroke:rgba(255,255,255,.14);stroke-width:1;transition:fill .18s}
-.bd.on{fill:url(#bgOn);stroke:rgba(255,255,255,.38)}
-.bd.now{fill:#FFF3CD;stroke:#F8B72B;stroke-width:2.6}
+.bd{fill:url(#bgOff);stroke:rgba(58,34,6,.60);stroke-width:1;transition:fill .18s}
+.bd.on{fill:url(#bgOn);stroke:rgba(255,216,146,.55)}
+.bd.now{fill:url(#bgNow);stroke:#F8B72B;stroke-width:2.4;filter:drop-shadow(0 0 5px rgba(248,183,43,.85))}
 .tsbC{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
 .tsbC b{font-size:54px;font-weight:700;color:#F8B72B;line-height:1;letter-spacing:-1px}
 .tsbC span{font-size:11px;color:#A9BDD2;margin-top:6px}
@@ -464,6 +489,15 @@ body.night .mood button .av{background:rgba(248,183,43,.12);color:var(--gold)}
 #tsbTas.pull{transform:translateY(8px)}
 body.night .tsb{box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 0 0 1px rgba(248,183,43,.10)}
 .compass svg{width:272px;height:272px}
+#topMark{filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.compass.aligned #needle polygon:first-child{filter:drop-shadow(0 0 7px rgba(248,183,43,.95))}
+.qalign{margin:12px 16px 0;padding:11px 14px;border-radius:14px;background:var(--card);text-align:center;
+ font-size:12.5px;font-weight:700;color:var(--navy);box-shadow:0 4px 14px rgba(11,33,56,.06);line-height:1.75}
+.qalign b{color:var(--gold);font-size:14.5px}
+.qalign.on{background:rgba(248,183,43,.18);color:#8A6100}
+body.night .qalign{color:var(--ink)}
+body.night .qalign b{color:var(--gold)}
+body.night .qalign.on{background:rgba(248,183,43,.20);color:var(--gold)}
 </style>
 </head>
 <body>
@@ -629,28 +663,32 @@ body.night .tsb{box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 0 0 1px rgba(248,1
         <circle cx="150" cy="150" r="118" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1" stroke-dasharray="2 6"/>
         <g id="dialRot">
           <g id="ticks"></g>
-          <text x="150" y="36" text-anchor="middle" font-size="18" fill="#FF6B5E" font-weight="bold">ش</text>
-          <text x="150" y="284" text-anchor="middle" font-size="16" fill="#C3D3E3">ج</text>
-          <text x="276" y="157" text-anchor="middle" font-size="16" fill="#C3D3E3">ق</text>
-          <text x="24" y="157" text-anchor="middle" font-size="16" fill="#C3D3E3">غ</text>
-          <g id="needle">
-            <polygon points="150,46 167,150 150,150 133,150" fill="url(#needleG)"/>
-            <polygon points="150,254 159,150 150,150 141,150" fill="#D24B3C" opacity=".95"/>
-            <circle cx="150" cy="150" r="15" fill="#0B2138" stroke="#F8B72B" stroke-width="2"/>
-            <circle cx="150" cy="150" r="5" fill="#F8B72B"/>
-            <circle cx="150" cy="150" r="1.8" fill="#0B2138"/>
-          </g>
+          <text x="150" y="58" text-anchor="middle" font-size="18" fill="#FF6B5E" font-weight="bold">ش</text>
+          <text x="150" y="262" text-anchor="middle" font-size="16" fill="#C3D3E3">ج</text>
+          <text x="254" y="157" text-anchor="middle" font-size="16" fill="#C3D3E3">ق</text>
+          <text x="46" y="157" text-anchor="middle" font-size="16" fill="#C3D3E3">غ</text>
+        </g>
+        <g id="needle">
+          <polygon points="150,46 167,150 150,150 133,150" fill="url(#needleG)"/>
+          <polygon points="150,254 159,150 150,150 141,150" fill="#D24B3C" opacity=".95"/>
+          <circle cx="150" cy="150" r="15" fill="#0B2138" stroke="#F8B72B" stroke-width="2"/>
+          <circle cx="150" cy="150" r="5" fill="#F8B72B"/>
+          <circle cx="150" cy="150" r="1.8" fill="#0B2138"/>
+        </g>
+        <g id="topMark">
+          <path d="M150 2 L135 30 L150 21 L165 30 Z" fill="#F8B72B" stroke="#0B2138" stroke-width="1.6" stroke-linejoin="round"/>
         </g>
       </svg>
     </div>
     <div class="cdg" id="qDeg">—<small>اتجاه القبلة من موقعك</small></div>
+    <div id="qAlign" class="qalign">المؤشر الذهبي الثابت فوق = اتجاه الموبايل · السهم = القبلة</div>
     <div class="row" style="padding:10px 18px 0">
       <div class="tiny muted">المسافة للكعبة: <b id="qDist" class="gold">—</b></div>
       <div class="tiny muted">الموقع: <b id="qLoc" class="gold">—</b></div>
     </div>
     <div style="padding:16px 16px 0"><button class="btn-start" id="qStart" style="width:100%;margin:0;height:46px;font-size:14px">تشغيل البوصلة</button></div>
     <div id="diag" style="display:none;margin:14px 16px 0;background:#0B2138;color:#9FD3FF;border-radius:12px;padding:10px 12px;font-family:monospace;font-size:11px;line-height:1.7;direction:ltr;text-align:left"></div>
-    <div class="hint" id="qHint"><span>وجّه أعلى الموبايل ناحية الشمال، والسهم الذهبي هو اتجاه القبلة. لو البوصلة بتتحرك غلط حرّك الموبايل على شكل ٨ مرة.</span></div>
+    <div class="hint" id="qHint"><span>المؤشر الذهبي الثابت فوق بيوريك اتجاه الموبايل، والسهم الذهبي بيوريك القبلة. لف الموبايل لحد ما السهم يوصل للمؤشر، ساعتها الموبايل في ناحية الكعبة. لو البوصلة بتتحرك غلط حرّك الموبايل على شكل ٨ مرة.</span></div>
     <div class="footerline">تطوير Our Goal — 01229080711</div>
   </section>
 
@@ -660,16 +698,28 @@ body.night .tsb{box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 0 0 1px rgba(248,1
     <div class="tsb" id="tapCircle">
       <svg viewBox="0 0 320 320" class="tsbSvg" aria-hidden="true">
         <defs>
-          <radialGradient id="bgOn" cx="35%" cy="28%" r="78%">
-            <stop offset="0%" stop-color="#FFE9AE"/><stop offset="52%" stop-color="#F8B72B"/><stop offset="100%" stop-color="#A9740B"/>
+          <radialGradient id="bgOff" cx="34%" cy="26%" r="72%">
+            <stop offset="0%" stop-color="#E4CB9E"/><stop offset="22%" stop-color="#C6A165"/>
+            <stop offset="52%" stop-color="#96702F"/><stop offset="80%" stop-color="#66460F"/>
+            <stop offset="100%" stop-color="#38250A"/>
           </radialGradient>
-          <radialGradient id="bgOff" cx="35%" cy="28%" r="78%">
-            <stop offset="0%" stop-color="#2F5C8F"/><stop offset="100%" stop-color="#12304F"/>
+          <radialGradient id="bgOn" cx="34%" cy="26%" r="72%">
+            <stop offset="0%" stop-color="#FFF7DE"/><stop offset="20%" stop-color="#FFDC92"/>
+            <stop offset="50%" stop-color="#F2B23F"/><stop offset="78%" stop-color="#C1801A"/>
+            <stop offset="100%" stop-color="#7C4D0A"/>
           </radialGradient>
+          <radialGradient id="bgNow" cx="34%" cy="24%" r="70%">
+            <stop offset="0%" stop-color="#FFFFFF"/><stop offset="16%" stop-color="#FFF7D2"/>
+            <stop offset="46%" stop-color="#FFD166"/><stop offset="76%" stop-color="#E09B22"/>
+            <stop offset="100%" stop-color="#8A560D"/>
+          </radialGradient>
+          <filter id="bdSh" x="-70%" y="-70%" width="240%" height="240%">
+            <feDropShadow dx="0" dy="1.3" stdDeviation="1.2" flood-color="#000" flood-opacity=".42"/>
+          </filter>
         </defs>
         <circle cx="160" cy="160" r="134" fill="none" stroke="rgba(248,183,43,.20)" stroke-width="1.4"/>
         <circle cx="160" cy="160" r="118" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.6"/>
-        <g id="tsbRing"></g>
+        <g id="tsbRing" filter="url(#bdSh)"></g>
         <g id="tsbTas"><line x1="160" y1="280" x2="160" y2="297" stroke="rgba(248,183,43,.6)" stroke-width="2"/><circle cx="160" cy="303" r="6" fill="#F8B72B"/></g>
         <polygon points="160,12 150,31 170,31" fill="#F8B72B"/>
       </svg>
@@ -732,7 +782,7 @@ body.night .tsb{box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 0 0 1px rgba(248,1
       <div class="gitem" data-go="stats"><div class="av"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></div><div><b>أذكار الشاشة</b><span>إحصاءاتك</span></div></div>
     </div>
     <div class="card" style="margin-top:14px">
-      <div class="sec"><h3>عن البرنامج</h3><span class="chip" id="aboutVer">الإصدار ١.٨.٠ · بناء ٢٠</span></div>
+      <div class="sec"><h3>عن البرنامج</h3><span class="chip" id="aboutVer">الإصدار ١.٩.١ · بناء ٢٣</span></div>
       <div class="tiny muted" style="line-height:1.9"><b style="color:var(--navy);font-size:14px">محراب</b><br>مواقيت الصلاة والقرآن والأذكار.<br>القرآن بالرسم العثماني، والأحاديث والأذكار من إسلام ويب بمصادرها.</div>
       <button id="shareBtn" style="margin-top:12px;width:100%;height:40px;border-radius:12px;background:rgba(19,58,99,.07);color:var(--navy);font-weight:700;font-size:12.5px">شارك التطبيق</button>
     </div>
@@ -852,7 +902,7 @@ body.night .tsb{box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 0 0 1px rgba(248,1
 
 <script>
 /* ===== محراب v1.1 — تطوير Our Goal ===== */
-var VERSION='1.8.0',BUILD='20';
+var VERSION='1.9.1',BUILD='23';
 function verAr(){return VERSION.split('.').map(arNum).join('.');}
 function verLineTxt(){return 'الإصدار '+verAr()+' · بناء '+arNum(BUILD);}
 try{var _av=document.getElementById('aboutVer');if(_av)_av.textContent=verLineTxt();}catch(e){}
@@ -1258,6 +1308,7 @@ function go(id,quiet){
 function setNight(){
  document.body.className=S.night?'night':'';
  document.documentElement.style.setProperty('--fs',(S.font===0?15:S.font===2?18:16)+'px');
+ document.documentElement.style.setProperty('--k',(S.font===0?'.84':S.font===2?'1.18':'1'));
 }
 /* ===== اليوم ===== */
 function renderToday(){
@@ -1396,20 +1447,23 @@ function openSurah(n,at){
   var s=null;
   for(var i=0;i<d.s.length;i++){if(d.s[i].n===n){s=d.s[i];break;}}
   if(!s)return;
-  var h='';
-  if(n!==1&&n!==9)h+='<div class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>';
-  h+='<div class="mushaf">';
-  var prevPg=null,prevJz=null;
+  var h='',prevJz=null,curPg=null,openPg=false;
+  function pgOpen(pg,isFirst){
+   h+='<div class="mpage"><i class="mc tl"></i><i class="mc tr"></i><i class="mc bl"></i><i class="mc br"></i>'+
+    '<div class="mpageHead"><span>سورة '+m[1]+'</span><span>صفحة '+arNum(pg)+'</span></div>';
+   if(isFirst&&n!==1&&n!==9)h+='<div class="basBan"><span class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span></div>';
+   h+='<div class="mushaf">';openPg=true;curPg=pg;
+  }
+  function pgClose(){if(openPg){h+='</div></div>';openPg=false;}}
   for(var j=0;j<s.a.length;j++){
-   var pi=posInfo(n,j+1);
-   if(pi){
-    if(prevJz!==null&&pi.j!==prevJz)h+=jzSepHTML(pi.j);
-    if(prevPg===null||pi.p!==prevPg)h+=pgSepHTML(pi.p);
-    prevPg=pi.p;prevJz=pi.j;
-   }
+   var pi=posInfo(n,j+1),pg=pi?pi.p:1;
+   if(prevJz!==null&&pi&&pi.j!==prevJz){pgClose();h+=jzSepHTML(pi.j);}
+   if(!openPg||pg!==curPg){pgClose();pgOpen(pg,curPg===null);}
+   if(pi)prevJz=pi.j;
    h+='<span class="ay" data-a="'+(j+1)+'">'+s.a[j]+' <span class="an">'+arNum(j+1)+'</span> </span>';
   }
-  h+='</div><div class="rd-nav"><button data-go="'+(n>1?n-1:0)+'">‹ السابقة</button><button data-go="'+(n<114?n+1:0)+'">التالية ›</button></div>';
+  pgClose();
+  h+='<div class="rd-nav"><button data-go="'+(n>1?n-1:0)+'">‹ السابقة</button><button data-go="'+(n<114?n+1:0)+'">التالية ›</button></div>';
   document.getElementById('rdBody').innerHTML=h;
   if(at)setTimeout(function(){goAyah(at);},60);
   if(S.tf)loadTafsir(n);
@@ -1651,7 +1705,7 @@ function hdViewBook(){
  for(var i=0;i<upto;i++){
   var it=list[i],txt=hdEsc(it[2].slice(0,150))+(it[2].length>150?'…':'');
   h+='<div class="card hd" data-hh="'+it[0]+'" style="cursor:pointer"><div class="lb"><b>حديث '+arNum(it[0])+'</b><span>'+(hdMarked(c,it[0])?'★ علامة':'')+'</span></div>'+
-   '<div class="mt" style="font-family:Amiri,serif;font-size:16px;line-height:1.9">'+txt+'</div></div>';
+   '<div class="mt" style="font-family:Amiri,serif;font-size:calc(16px * var(--k));line-height:1.9">'+txt+'</div></div>';
  }
  if(upto<list.length)h+='<div style="padding:4px 16px 0"><button class="chip" data-hd="more" style="width:100%;padding:12px">المزيد ('+arNum(list.length-upto)+' باقي)</button></div>';
  return h;
@@ -1670,7 +1724,7 @@ function hdViewOne(){
   var hd=hdFind(c,num);
   if(hd){txt=hd[2];var bk=hdBookOf(c,hd[1]);sub=(bk?bk[1]:'')+' · رقم '+arNum(num);}
  }
- h+='<div class="card hd" style="margin:12px 16px 0"><div class="mt" style="font-family:Amiri,serif;font-size:19px;line-height:2.05">'+hdEsc(txt)+'</div>'+
+ h+='<div class="card hd" style="margin:12px 16px 0"><div class="mt" style="font-family:Amiri,serif;font-size:calc(19px * var(--k));line-height:2.05">'+hdEsc(txt)+'</div>'+
   '<div class="sr" style="margin-top:10px">المصدر: '+hdName(c)+' — '+(sub?hdEsc(sub):'رقم '+arNum(num))+'</div></div>';
  h+='<div style="padding:10px 16px 0;display:flex;gap:8px"><button class="chip" data-hd="mark" style="flex:1;padding:11px">'+(hdMarked(c,num)?'★ اتشالت العلامة':'☆ حفظ العلامة')+'</button></div>';
  return h;
@@ -1710,7 +1764,7 @@ function hdViewRes(){
  for(var i=0;i<res.length;i++){
   var r=res[i],snip=hdEsc(r.t.slice(0,160))+(r.t.length>160?'…':'');
   h+='<div class="card hd" data-hh="'+r.n+'" data-hc2="'+r.c+'" style="cursor:pointer"><div class="lb"><b>'+hdShort(r.c)+' · حديث '+arNum(r.n)+'</b><span>'+hdEsc(r.b)+'</span></div>'+
-   '<div class="mt" style="font-family:Amiri,serif;font-size:16px;line-height:1.9">'+snip+'</div></div>';
+   '<div class="mt" style="font-family:Amiri,serif;font-size:calc(16px * var(--k));line-height:1.9">'+snip+'</div></div>';
  }
  return h;
 }
@@ -1728,7 +1782,7 @@ function hdViewMarks(){
    if(d){var hd=hdFind(it.c,it.n);if(hd){txt=hd[2];var bk=hdBookOf(it.c,hd[1]);book=bk?bk[1]:'';}}
   }
   h+='<div class="card hd" data-hh="'+it.n+'" data-hc2="'+it.c+'" style="cursor:pointer"><div class="lb"><b>'+hdName(it.c)+' · '+arNum(it.n)+'</b><span>'+hdEsc(book)+'</span></div>'+
-   '<div class="mt" style="font-family:Amiri,serif;font-size:16px;line-height:1.9">'+(txt?hdEsc(txt.slice(0,140))+'…':'بيتحمّل…')+'</div></div>';
+   '<div class="mt" style="font-family:Amiri,serif;font-size:calc(16px * var(--k));line-height:1.9">'+(txt?hdEsc(txt.slice(0,140))+'…':'بيتحمّل…')+'</div></div>';
  }
  return h;
 }
@@ -1788,7 +1842,7 @@ document.getElementById('hdBody').addEventListener('click',function(e){
 var KA={lat:21.4225,lng:39.8262};
 var heading=null,sensorOn=false,geo=null,compassSrc='',compassAcc=null,compassHintT=0,lastSensorAt=0;
 var rawOrient={alpha:null,beta:null,gamma:null,absolute:null,wk:null,count:0};
-var QIBLA_HINT='وجّه أعلى الموبايل ناحية الشمال، والسهم الذهبي هو اتجاه القبلة. لو البوصلة بتتحرك غلط حرّك الموبايل على شكل ٨ مرة.';
+var QIBLA_HINT='المؤشر الذهبي الثابت فوق بيوريك اتجاه الموبايل، والسهم الذهبي بيوريك القبلة. لف الموبايل لحد ما السهم يوصل للمؤشر، ساعتها الموبايل في ناحية الكعبة. لو البوصلة بتتحرك غلط حرّك الموبايل على شكل ٨ مرة.';
 function screenAngle(){
  try{
   if(screen&&screen.orientation&&typeof screen.orientation.angle==='number')return ((screen.orientation.angle%360)+360)%360;
@@ -1850,8 +1904,20 @@ function drawCompass(b){
  if(wrap&&wrap.parentNode){try{wrap.parentNode.style.opacity=(heading===null?0.45:1);}catch(e){}}
 
  var nd=document.getElementById('needle'),dr=document.getElementById('dialRot');
- if(nd)nd.setAttribute('transform','rotate('+b+' 150 150)');   /* القرص ملوف بـ -h فالسهم جواه بيتلف بزاوية القبلة نفسها */
+ var rel=((b-h)%360+360)%360;                                  /* القبلة بالنسبة للشاشة: قبلة − اتجاه */
+ if(nd)nd.setAttribute('transform','rotate('+rel+' 150 150)');  /* السهم بره القرص الدوّار: مفيش تعويض مزدوج */
  if(dr)dr.setAttribute('transform','rotate('+(-h)+' 150 150)');
+ var d=((rel+540)%360)-180;                                    /* موجب = لف يمين، سالب = لف شمال */
+ var al=document.getElementById('qAlign'),on=(heading!==null&&Math.abs(d)<=5);
+ if(al){
+  if(heading===null)al.innerHTML='المؤشر الذهبي الثابت فوق = اتجاه الموبايل · السهم = القبلة';
+  else if(on)al.innerHTML='<b>الاتجاه مضبوط</b> — الموبايل في ناحية القبلة ✓';
+  else al.innerHTML='لف الموبايل <b>'+arNum(Math.round(Math.abs(d)))+'°</b> ناحية '+(d>0?'اليمين':'الشمال')+
+   ' لحد ما السهم يوصل للمؤشر اللي فوق';
+  al.className='qalign'+(on?' on':'');
+ }
+ var card=document.querySelector('.compass');
+ if(card)card.className='compass'+(on?' aligned':'');
 }
 /* اتجاه مطلق: 0 = الشمال، بيزيد مع عقارب الساعة */
 function applyHeading(raw){
@@ -1942,7 +2008,7 @@ function tsbBuild(){
  var n=33,R=118,cx=160,cy=160,h='';
  for(var i=0;i<n;i++){
   var a=(i*360/n-90)*Math.PI/180;
-  h+='<circle class="bd" id="tb'+i+'" cx="'+(cx+R*Math.cos(a)).toFixed(1)+'" cy="'+(cy+R*Math.sin(a)).toFixed(1)+'" r="9.5"/>';
+  h+='<circle class="bd" id="tb'+i+'" cx="'+(cx+R*Math.cos(a)).toFixed(1)+'" cy="'+(cy+R*Math.sin(a)).toFixed(1)+'" r="10"/>';
  }
  g.innerHTML=h;TSB.built=1;
 }
@@ -1989,6 +2055,7 @@ function openSettings(){
  h+='<div class="opt" data-act="method"><span>طريقة الحساب</span><span class="v">'+method().n+' ‹</span></div>';
  h+='<div class="opt" data-act="night"><span>الوضع الليلي (كحلي)</span><span class="sw'+(S.night?' on':'')+'"></span></div>';
  h+='<div class="opt"><span>حجم الخط</span><span class="fsz"><button data-f="0" class="'+(S.font===0?'on':'')+'">ص</button><button data-f="1" class="'+(S.font===1?'on':'')+'">م</button><button data-f="2" class="'+(S.font===2?'on':'')+'">ك</button></span></div>';
+ h+='<div class="fsprev">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>';
  h+='<div class="opt" data-act="vib"><span>اهتزاز المسبحة</span><span class="sw'+(S.vib?' on':'')+'"></span></div>';
  h+='<div class="opt"><span>حفظ آخر موضع</span><span class="v">'+(S.bookmark?('سورة '+surahMeta(S.bookmark.s)[1]):'لسه مفيش')+'</span></div>';
  h+='<div class="opt" data-act="azan"><span>تنبيه الأذان</span><span class="sw'+(S.azan.on?' on':'')+'"></span></div>';
@@ -2751,7 +2818,7 @@ function renderRuqya(){
   if(!su)continue;
   var txt='';
   for(var a=r.a;a<=(r.a2||r.a);a++){if(su.a[a-1])txt+=su.a[a-1]+' ';}
-  h+='<div class="card dk"><div class="txt" style="font-family:\'Uthmanic HAFS\',\'Amiri\',serif;font-size:20px;line-height:2.1">'+txt+'</div>'+
+  h+='<div class="card dk"><div class="txt" style="font-family:\'Uthmanic HAFS\',\'Amiri\',serif;font-size:calc(20px * var(--k));line-height:2.1">'+txt+'</div>'+
    '<div class="ft"><span class="src">سورة '+surahMeta(r.s)[1]+' · '+arNum(r.a)+'–'+arNum(r.a2||r.a)+'</span></div></div>';
  }
  var chs=[hisnById(48),hisnById(125),hisnById(124)];
