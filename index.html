@@ -182,6 +182,55 @@ body.night .gitem .av{background:rgba(248,183,43,.12);color:var(--gold)}
 .rerr .t{flex:1;font-size:11.5px;line-height:1.6;font-weight:700}
 .rerr button{background:#8A5A16;color:#fff;font-weight:700;font-size:11px;padding:7px 11px;border-radius:9px;flex:none}
 body.night .rerr{background:rgba(248,183,43,.1);border-color:rgba(248,183,43,.3);color:#F8C878}
+/* ===== راديو — لوحة (نفس راديو رمضان كريم) ===== */
+.rdp{background:linear-gradient(180deg,#16305A,#0A1A35);border:2px solid var(--gold);border-radius:18px;
+ margin:0 16px 12px;padding:11px 11px 9px;box-shadow:0 12px 26px rgba(11,33,56,.30),inset 0 1px 0 rgba(255,255,255,.07)}
+.rdp-dial{background:linear-gradient(180deg,#F8EED2,#E8D5A5);border-radius:9px;padding:7px 9px 5px;
+ box-shadow:inset 0 2px 7px rgba(0,0,0,.38),0 0 0 2px #C9A24B;transition:box-shadow .25s}
+.rdp.lamp .rdp-dial{box-shadow:inset 0 2px 7px rgba(0,0,0,.38),0 0 0 2px #C9A24B,0 0 22px rgba(255,206,120,.45)}
+.rdp-top{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#2B1D08}
+.rdp-tag{font-size:10px;font-weight:900;background:#2B1D08;color:#F3DFA4;border-radius:4px;padding:1px 6px;letter-spacing:.5px}
+.rdp-freq{font-size:19px;line-height:1;display:flex;align-items:baseline;gap:3px;direction:ltr;font-weight:800}
+.rdp-freq i{font-style:normal}
+.rdp-freq small{font-size:10px;opacity:.7}
+.rdp-now{font-size:11.5px;font-weight:800;color:#5A3D10;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rdp-scale{position:relative;direction:ltr;height:34px;margin:5px 0 1px;border-radius:3px;overflow:hidden;
+ background:repeating-linear-gradient(90deg,#3A2A10 0 1px,rgba(58,42,16,0) 1px 7px),
+            repeating-linear-gradient(90deg,#3A2A10 0 1px,rgba(58,42,16,0) 1px 34px);
+ background-size:100% 11px,100% 20px;background-position:0 100%,0 100%;background-repeat:no-repeat}
+.rdp-ptr{position:absolute;top:0;bottom:0;width:2px;background:#C0392B;box-shadow:0 0 4px rgba(192,57,43,.7);left:50%;transition:left .35s ease}
+.rdp-ptr::before{content:'';position:absolute;top:-1px;left:-4px;border:5px solid transparent;border-top-color:#C0392B}
+.rdp-nums{display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;color:#5A3D10;padding:1px 1px 0;direction:ltr}
+.rdp-knobs{display:flex;justify-content:space-around;align-items:center;margin:13px 0 9px}
+.rdp-kw{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--gold)}
+.rdp-kw b{color:#fff;font-weight:800}
+.rdp-knob{width:80px;height:80px;border-radius:50%;position:relative;display:block;touch-action:none;cursor:grab;outline:none}
+.rdp-knob:active{cursor:grabbing}
+.rdp-knob::before{content:'';position:absolute;inset:0;border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,#C9A24B 0deg 1.1deg,rgba(201,162,75,.16) 1.1deg 9deg);
+ -webkit-mask:radial-gradient(circle,transparent 63%,#000 64%);mask:radial-gradient(circle,transparent 63%,#000 64%)}
+.rdp-knob i{position:absolute;inset:14px;border-radius:50%;
+ background:radial-gradient(circle at 34% 28%,#FDF3D2,#D9B978 38%,#A67C2E 72%,#5D4318 100%);
+ box-shadow:inset 0 -3px 7px rgba(0,0,0,.45),inset 0 2px 4px rgba(255,255,255,.55),0 3px 8px rgba(0,0,0,.45);
+ transition:transform .12s ease-out}
+.rdp-knob i::after{content:'';position:absolute;left:50%;top:6px;width:2px;height:11px;border-radius:2px;background:#4A3510;transform:translateX(-50%)}
+.rdp-btns{display:flex;gap:7px;border-top:1px solid rgba(201,162,75,.35);padding-top:9px}
+.rdp-b{flex:1;height:38px;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(180deg,#1B3763,#0D1F3D);border:1px solid rgba(201,162,75,.55);border-radius:9px;color:var(--gold)}
+.rdp-b svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rdp-b.on{background:linear-gradient(180deg,#E8CD85,#C9A24B);color:#2B1D08;border-color:#F3DFA4}
+.rdp-stat{margin-top:9px;font-size:11.5px;line-height:1.7;font-weight:700;color:#F8C878;text-align:center}
+.rdp-stat[hidden]{display:none}
+.rdp-stat.ok{color:#9BE0A8}
+.rrow .rfav{width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--mute);opacity:.55}
+.rrow .rfav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.rrow .rfav.on{color:#C0392B;opacity:1}
+.rrow .rfav.on svg{fill:currentColor}
+body.night .rrow .nm{color:var(--ink)}
+body.night .rrow .pl{background:rgba(248,183,43,.12);color:var(--gold)}
+body.night .rrow.on{background:rgba(248,183,43,.12)}
+body.night .rrow.on .nm{color:var(--gold)}
+body.night .rrow{border-bottom-color:var(--line)}
 /* mini player */
 #mini{position:fixed;left:10px;right:10px;bottom:72px;z-index:46;display:none;align-items:center;gap:9px;
  background:linear-gradient(160deg,#1B4776,#0B2138);color:var(--ivory);border-radius:14px;padding:8px 10px;
@@ -752,11 +801,29 @@ body.night .qalign.on{background:rgba(248,183,43,.20);color:var(--gold)}
       <div class="pname" id="rdHero" style="font-size:21px;margin-top:4px">إذاعات القرآن الكريم</div>
       <div class="ptime" style="margin-top:4px">بث مباشر · محتاج نت</div>
     </div>
+    <div class="rdp lamp" id="rdp">
+      <div class="rdp-dial">
+        <div class="rdp-top"><span class="rdp-tag" id="rdpTag">CH</span><b class="rdp-freq"><i id="rdpFreq">--</i><small id="rdpUnit"></small></b><span class="rdp-now" id="rdpNow">اختر محطة</span></div>
+        <div class="rdp-scale"><i class="rdp-ptr" id="rdpPtr"></i></div>
+        <div class="rdp-nums"><span>١</span><span>٦</span><span>١١</span><span>١٦</span><span>٢١</span><span>٢٦</span></div>
+      </div>
+      <div class="rdp-knobs">
+        <div class="rdp-kw"><div class="rdp-knob" id="rdpK1" role="slider" tabindex="0" aria-label="الموجة"><i></i></div><span>الموجة</span></div>
+        <div class="rdp-kw"><div class="rdp-knob" id="rdpK2" role="slider" tabindex="0" aria-label="الصوت"><i></i></div><span>الصوت <b id="rdpVol">٨٠٪</b></span></div>
+      </div>
+      <div class="rdp-btns">
+        <button class="rdp-b on" id="rdpLamp" aria-label="إضاءة"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v2h6v-2a6 6 0 0 0-3-11z"/></svg></button>
+        <button class="rdp-b" id="rdpPw" aria-label="تشغيل وإيقاف"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></button>
+        <button class="rdp-b" id="rdpRc" aria-label="إعادة الاتصال"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
+        <button class="rdp-b" id="rdpFav" aria-label="مفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></svg></button>
+      </div>
+      <div class="rdp-stat" id="rdpStat" hidden></div>
+    </div>
     <div class="seg" id="rdSeg"></div>
     <div class="rerr" id="rdErr"><div class="t" id="rdErrTxt">مفيش اتصال — الراديو محتاج نت</div><button id="rdRetry">إعادة المحاولة</button></div>
     <div class="card" style="padding:6px 14px"><div id="rdList"></div></div>
     <div class="card" style="padding:12px 14px">
-      <div class="tiny muted" style="line-height:1.8">البث بيشتغل على النت. لو إذاعة وقفت، جرّب إذاعة تانية أو اضغط «إعادة المحاولة».</div>
+      <div class="tiny muted" style="line-height:1.8">كل المحطات إسلامية: إذاعات القرآن والقراء، وحديث وفتاوى، وأذكار ورقية — مفيش موسيقى. البث بيشتغل على النت، ولو النت فصل بيرجع لوحده أول ما يرجع.</div>
     </div>
     <div class="footerline">تطوير Our Goal — 01229080711</div>
   </section>
@@ -783,7 +850,7 @@ body.night .qalign.on{background:rgba(248,183,43,.20);color:var(--gold)}
       <div class="gitem" data-go="stats"><div class="av"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></div><div><b>أذكار الشاشة</b><span>إحصاءاتك</span></div></div>
     </div>
     <div class="card" style="margin-top:14px">
-      <div class="sec"><h3>عن البرنامج</h3><span class="chip" id="aboutVer">الإصدار ١.٩.٢ · بناء ٢٤</span></div>
+      <div class="sec"><h3>عن البرنامج</h3><span class="chip" id="aboutVer">الإصدار ١.٩.٣ · بناء ٢٥</span></div>
       <div class="tiny muted" style="line-height:1.9"><b style="color:var(--navy);font-size:14px">محراب</b><br>مواقيت الصلاة والقرآن والأذكار.<br>القرآن بالرسم العثماني، والأحاديث والأذكار من إسلام ويب بمصادرها.</div>
       <button id="shareBtn" style="margin-top:12px;width:100%;height:40px;border-radius:12px;background:rgba(19,58,99,.07);color:var(--navy);font-weight:700;font-size:12.5px">شارك التطبيق</button>
     </div>
@@ -903,7 +970,7 @@ body.night .qalign.on{background:rgba(248,183,43,.20);color:var(--gold)}
 
 <script>
 /* ===== محراب v1.1 — تطوير Our Goal ===== */
-var VERSION='1.9.2',BUILD='24';
+var VERSION='1.9.3',BUILD='25';
 function verAr(){return VERSION.split('.').map(arNum).join('.');}
 function verLineTxt(){return 'الإصدار '+verAr()+' · بناء '+arNum(BUILD);}
 try{var _av=document.getElementById('aboutVer');if(_av)_av.textContent=verLineTxt();}catch(e){}
@@ -2351,23 +2418,43 @@ document.getElementById('instBannerBtn').onclick=doInstall;
 var PUSH_URL='';   /* ← حط هنا رابط الـ Worker بعد النشر، مثال: https://mihrab-push.xxxx.workers.dev */
 
 /* ===== الراديو ===== */
+/* كل المحطات هنا في مكان واحد — زوّد سطر واحد بس: {id:'x', n:'الاسم', u:'الرابط', g:'quran|reciter|hadith|athkar'} */
 var RADIO=[
- {id:'eg',    n:'إذاعة القرآن الكريم — مصر',      u:'https://stream.radiojar.com/8s5u5tpdtwzuv', g:'quran'},
- {id:'sa',    n:'إذاعة القرآن الكريم — السعودية',  u:'https://stream.radiojar.com/0tpy1h0kxtzuv', g:'quran'},
- {id:'maher', n:'ماهر المعيقلي',                  u:'https://backup.qurango.net/radio/maher', g:'reciter'},
- {id:'yasser',n:'ياسر الدوسري',                   u:'https://backup.qurango.net/radio/yasser_aldosari', g:'reciter'},
- {id:'shuraim',n:'سعود الشريم',                   u:'https://backup.qurango.net/radio/saud_alshuraim', g:'reciter'},
- {id:'sudaes',n:'عبد الرحمن السديس',              u:'https://backup.qurango.net/radio/abdulrahman_alsudaes', g:'reciter'},
- {id:'husary',n:'محمود خليل الحصري',              u:'https://backup.qurango.net/radio/mahmoud_khalil_alhussary', g:'reciter'},
- {id:'minshawi',n:'محمد صديق المنشاوي',           u:'https://backup.qurango.net/radio/mohammed_siddiq_alminshawi', g:'reciter'},
- {id:'afasy', n:'مشاري العفاسي',                  u:'https://backup.qurango.net/radio/mishary_alafasi', g:'reciter'},
- {id:'ghamdi',n:'سعد الغامدي',                    u:'https://backup.qurango.net/radio/saad_alghamdi', g:'reciter'},
- {id:'huthaifi',n:'علي الحذيفي',                  u:'https://backup.qurango.net/radio/ali_alhuthaifi', g:'reciter'},
- {id:'tablawi',n:'محمد الطبلاوي',                 u:'https://backup.qurango.net/radio/mohammad_altablaway', g:'reciter'},
- {id:'tafsir',n:'المختصر في التفسير',             u:'https://backup.qurango.net/radio/mukhtasartafsir', g:'more'},
- {id:'anbiya',n:'قصص الأنبياء',                   u:'https://backup.qurango.net/radio/alanbiya', g:'more'}
+ /* إذاعات القرآن المباشرة */
+ {id:'eg',      n:'إذاعة القرآن الكريم — مصر',     u:'https://stream.radiojar.com/8s5u5tpdtwzuv', g:'quran'},
+ {id:'sa',      n:'إذاعة القرآن الكريم — السعودية', u:'https://stream.radiojar.com/0tpy1h0kxtzuv', g:'quran'},
+ /* القراء */
+ {id:'maher',   n:'ماهر المعيقلي',                 u:'https://backup.qurango.net/radio/maher', g:'reciter'},
+ {id:'yasser',  n:'ياسر الدوسري',                  u:'https://backup.qurango.net/radio/yasser_aldosari', g:'reciter'},
+ {id:'shuraim', n:'سعود الشريم',                   u:'https://backup.qurango.net/radio/saud_alshuraim', g:'reciter'},
+ {id:'sudaes',  n:'عبد الرحمن السديس',             u:'https://backup.qurango.net/radio/abdulrahman_alsudaes', g:'reciter'},
+ {id:'husary',  n:'محمود خليل الحصري',             u:'https://backup.qurango.net/radio/mahmoud_khalil_alhussary', g:'reciter'},
+ {id:'minshawi',n:'محمد صديق المنشاوي',            u:'https://backup.qurango.net/radio/mohammed_siddiq_alminshawi', g:'reciter'},
+ {id:'afasy',   n:'مشاري العفاسي',                 u:'https://backup.qurango.net/radio/mishary_alafasi', g:'reciter'},
+ {id:'ghamdi',  n:'سعد الغامدي',                   u:'https://backup.qurango.net/radio/saad_alghamdi', g:'reciter'},
+ {id:'huthaifi',n:'علي الحذيفي',                   u:'https://backup.qurango.net/radio/ali_alhuthaifi', g:'reciter'},
+ {id:'tablawi', n:'محمد الطبلاوي',                 u:'https://backup.qurango.net/radio/mohammad_altablaway', g:'reciter'},
+ {id:'basit',   n:'عبدالباسط عبدالصمد',            u:'https://backup.qurango.net/radio/abdulbasit_abdulsamad', g:'reciter'},
+ {id:'ismail',  n:'مصطفى إسماعيل',                 u:'https://backup.qurango.net/radio/mustafa_ismail', g:'reciter'},
+ /* حديث وفتاوى وتفسير */
+ {id:'bukhari', n:'صحيح البخاري',                  u:'https://backup.qurango.net/radio/saheh-bokharee', g:'extra'},
+ {id:'muslim',  n:'صحيح مسلم',                     u:'https://backup.qurango.net/radio/saheh-muslim', g:'extra'},
+ {id:'riyad',   n:'رياض الصالحين',                 u:'https://backup.qurango.net/radio/riyad', g:'extra'},
+ {id:'fatwa',   n:'الفتاوى العامة',                u:'https://backup.qurango.net/radio/fatwa', g:'extra'},
+ {id:'siyra',   n:'السيرة النبوية',                u:'https://backup.qurango.net/radio/almukhtasar_fi_alsiyra', g:'extra'},
+ {id:'anbiya',  n:'قصص الأنبياء',                  u:'https://backup.qurango.net/radio/alanbiya', g:'more'},
+ {id:'tafseer', n:'تفسير القرآن الكريم',           u:'https://backup.qurango.net/radio/tafseer', g:'extra'},
+ {id:'tafsir',  n:'المختصر في التفسير',            u:'https://backup.qurango.net/radio/mukhtasartafsir', g:'more'},
+ /* أذكار ورقية */
+ {id:'sabah',   n:'أذكار الصباح',                  u:'https://backup.qurango.net/radio/athkar_sabah', g:'extra'},
+ {id:'masa',    n:'أذكار المساء',                  u:'https://backup.qurango.net/radio/athkar_masa', g:'extra'},
+ {id:'roqiah',  n:'الرقية الشرعية',                u:'https://backup.qurango.net/radio/roqiah', g:'extra'},
+ {id:'sakeenah',n:'آيات السكينة',                  u:'https://backup.qurango.net/radio/sakeenah', g:'extra'},
+ {id:'tarateel',n:'تراتيل قصيرة',                  u:'https://backup.qurango.net/radio/tarateel', g:'extra'},
+ {id:'baqarah', n:'سورة البقرة',                   u:'https://backup.qurango.net/radio/albaqarah', g:'extra'},
+ {id:'mix',     n:'قراء متنوعون',                  u:'https://backup.qurango.net/radio/mix', g:'extra'}
 ];
-var RGROUPS=[{k:'quran',n:'القرآن الكريم'},{k:'reciter',n:'القراء'},{k:'more',n:'تفسير وقصص'}];
+var RGROUPS=[{k:'radio',n:'راديو'},{k:'quran',n:'القرآن الكريم'},{k:'reciter',n:'القراء'},{k:'more',n:'تفسير وقصص'}];
 var ICO_PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
 var ICO_PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
 var AZAN_FILES={fajr:'azan-fajr.mp3',dhuhr:'azan-dhuhr.mp3',asr:'azan-asr.mp3',maghrib:'azan-maghrib.mp3',isha:'azan-isha.mp3'};
@@ -2420,35 +2507,127 @@ function radioPaint(){
  if(err){if(rdState.err&&st){err.className='rerr on';if(et)et.textContent='مفيش اتصال — الراديو محتاج نت';}else{err.className='rerr';}}
  renderRadio();
 }
+var rdVol=0.8,rdFav=[],rdRot=0,rdLastCt=0,rdLastT=Date.now(),rdRetried=0;
+try{var rv=localStorage.getItem('mhVol');if(rv!==null)rdVol=Math.max(0,Math.min(1,parseFloat(rv)||0.8));}catch(e){}
+try{rdFav=JSON.parse(localStorage.getItem('mhFav')||'[]')||[];}catch(e){rdFav=[];}
+function rdSaveVol(){try{localStorage.setItem('mhVol',String(rdVol));}catch(e){}}
+function rdSaveFav(){try{localStorage.setItem('mhFav',JSON.stringify(rdFav.slice(0,60)));}catch(e){}}
+function rdIsFav(id){for(var i=0;i<rdFav.length;i++){if(rdFav[i]===id)return true;}return false;}
+function rdToggleFav(id){
+ if(rdIsFav(id)){var o=[];for(var i=0;i<rdFav.length;i++){if(rdFav[i]!==id)o.push(rdFav[i]);}rdFav=o;}
+ else{rdFav.unshift(id);}
+ rdSaveFav();rdpPaint();renderRadio();
+}
+function rdItems(g){
+ var out=[];
+ if(g==='fav'){for(var i=0;i<RADIO.length;i++){if(rdIsFav(RADIO[i].id))out.push(RADIO[i]);}return out;}
+ for(var j=0;j<RADIO.length;j++){if(RADIO[j].g===g)out.push(RADIO[j]);}
+ return out;
+}
+function rdSay(m,keep){
+ var el=document.getElementById('rdpStat');if(!el)return;
+ el.textContent=m;el.hidden=false;el.className='rdp-stat'+(keep?' ok':'');
+ clearTimeout(rdSay._t);
+ if(!keep)rdSay._t=setTimeout(function(){el.hidden=true;},6000);
+}
+function rdpPaint(){
+ var el=document.getElementById('rdp');if(!el)return;
+ var cur=radioById(rdState.id);
+ var idx=-1;for(var i=0;i<RADIO.length;i++){if(RADIO[i].id===rdState.id)idx=i;}
+ var tag=document.getElementById('rdpTag'),fr=document.getElementById('rdpFreq'),un=document.getElementById('rdpUnit'),
+     nw=document.getElementById('rdpNow'),ptr=document.getElementById('rdpPtr'),pw=document.getElementById('rdpPw'),
+     fv=document.getElementById('rdpFav'),vl=document.getElementById('rdpVol');
+ if(ptr)ptr.style.left=(idx<0?50:((idx+0.5)/RADIO.length*100))+'%';
+ if(cur){
+  if(tag)tag.textContent='CH';
+  if(fr)fr.textContent=arNum(idx+1)+'/'+arNum(RADIO.length);
+  if(un)un.textContent='';
+  if(nw)nw.textContent=cur.n;
+ }else{
+  if(tag)tag.textContent='CH';
+  if(fr)fr.textContent='--';
+  if(un)un.textContent='';
+  if(nw)nw.textContent='اختر محطة';
+ }
+ if(pw){pw.className='rdp-b'+(rdState.playing?' on':'');
+  pw.innerHTML=rdState.playing?'<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>';}
+ if(fv)fv.className='rdp-b'+(cur&&rdIsFav(cur.id)?' on':'');
+ if(vl)vl.textContent=arNum(Math.round(rdVol*100))+'٪';
+ var k2=document.querySelector('#rdpK2 i');if(k2)k2.style.transform='rotate('+Math.round((rdVol-0.5)*260)+'deg)';
+}
+function rdStep(d){
+ if(!RADIO.length)return;
+ var idx=-1;for(var i=0;i<RADIO.length;i++){if(RADIO[i].id===rdState.id)idx=i;}
+ var n=idx<0?0:Math.max(0,Math.min(RADIO.length-1,idx+d));
+ var st=RADIO[n];if(!st)return;
+ rdRot+=d*18;var k1=document.querySelector('#rdpK1 i');if(k1)k1.style.transform='rotate('+rdRot+'deg)';
+ radioPlay(st.id);
+}
+function rdSetVol(v){
+ rdVol=Math.max(0,Math.min(1,v));rdSaveVol();
+ var a=radioEl();a.volume=rdVol;rdpPaint();
+}
+function radioToggle(id){
+ if(rdState.id===id&&rdState.playing){radioStop();return;}
+ radioPlay(id);
+}
 function renderRadio(){
  var list=document.getElementById('rdList');if(!list)return;
- var g=(S.radio&&S.radio.g)||'quran';
- var seg=document.getElementById('rdSeg');
- var hero=document.getElementById('rdHero');
- if(hero)hero.textContent=(g==='reciter'?'القراء':(g==='more'?'تفسير وقصص':'إذاعات القرآن الكريم'));
+ var g=(S.radio&&S.radio.g)||'radio';
+ var seg=document.getElementById('rdSeg'),hero=document.getElementById('rdHero');
+ var titles={radio:'راديو — محطات إسلامية',quran:'إذاعات القرآن الكريم',reciter:'القراء',more:'تفسير وقصص'};
+ if(hero)hero.textContent=titles[g]||'إذاعات القرآن الكريم';
  var sh='';
  for(var i=0;i<RGROUPS.length;i++){sh+='<button data-g="'+RGROUPS[i].k+'"'+(RGROUPS[i].k===g?' class="on"':'')+'>'+RGROUPS[i].n+'</button>';}
  if(seg)seg.innerHTML=sh;
- var html='';
- for(var j=0;j<RADIO.length;j++){
-  var r=RADIO[j];if(r.g!==g)continue;
-  var on=(rdState.id===r.id);
+ var panel=document.getElementById('rdp');if(panel)panel.style.display=(g==='radio'?'':'none');
+ var items=(g==='radio')?RADIO:rdItems(g),html='';
+ if(!items.length){html='<div class="tiny muted" style="text-align:center;padding:16px 0">مفيش محطات في المفضلة لسه — دوس القلب اللي جنب أي محطة.</div>';}
+ for(var j=0;j<items.length;j++){
+  var r=items[j],on=(rdState.id===r.id);
   html+='<div class="rrow'+(on?' on':'')+'" data-r="'+r.id+'">'+
+   (g==='radio'?'<button class="rfav'+(rdIsFav(r.id)?' on':'')+'" data-fav="'+r.id+'" aria-label="مفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></svg></button>':'')+
    (on?'<div class="rstat'+(rdState.playing?' live':'')+'"><i></i><i></i><i></i></div>':'')+
    '<div class="nm">'+r.n+'</div>'+
    '<div class="pl">'+(on&&rdState.playing?ICO_PAUSE:ICO_PLAY)+'</div></div>';
  }
  list.innerHTML=html;
+ rdpPaint();
 }
-function radioToggle(id){
- if(rdState.id===id&&rdState.playing){radioStop();return;}
- radioPlay(id);
+function rdKnobStep(el){
+ var down=false,sx=0,last=0;
+ el.addEventListener('pointerdown',function(e){down=true;sx=e.clientX;last=0;try{el.setPointerCapture(e.pointerId);}catch(_){}});
+ el.addEventListener('pointermove',function(e){
+  if(!down)return;var t=Math.trunc((e.clientX-sx)/24);
+  if(t!==last){rdStep(t>last?1:-1);last=t;}
+ });
+ function up(e){down=false;}
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ el.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();rdStep(1);}
+  else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();rdStep(-1);}
+ });
+}
+function rdKnobVol(el){
+ var down=false,sy=0;
+ el.addEventListener('pointerdown',function(e){down=true;sy=e.clientY;try{el.setPointerCapture(e.pointerId);}catch(_){}});
+ el.addEventListener('pointermove',function(e){
+  if(!down)return;var dy=e.clientY-sy;if(!dy)return;
+  rdSetVol(rdVol-dy/150);sy=e.clientY;
+ });
+ function up(){down=false;}
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ el.addEventListener('keydown',function(e){
+  if(e.key==='ArrowUp'){e.preventDefault();rdSetVol(rdVol+0.05);}
+  else if(e.key==='ArrowDown'){e.preventDefault();rdSetVol(rdVol-0.05);}
+ });
 }
 document.getElementById('rdSeg').addEventListener('click',function(e){
  var b=e.target.closest('button[data-g]');if(!b)return;
  S.radio={id:(S.radio&&S.radio.id)||null,g:b.getAttribute('data-g')};save();renderRadio();
 });
 document.getElementById('rdList').addEventListener('click',function(e){
+ var f=e.target.closest('[data-fav]');if(f){rdToggleFav(f.getAttribute('data-fav'));return;}
  var r=e.target.closest('.rrow');if(!r)return;radioToggle(r.getAttribute('data-r'));
 });
 document.getElementById('miniBtn').onclick=function(){
@@ -2458,6 +2637,33 @@ document.getElementById('miniBtn').onclick=function(){
 document.getElementById('rdRetry').onclick=function(){
  if(rdState.id)radioPlay(rdState.id);else renderRadio();
 };
+(function(){
+ var lamp=document.getElementById('rdpLamp'),pw=document.getElementById('rdpPw'),
+     rc=document.getElementById('rdpRc'),fv=document.getElementById('rdpFav'),
+     k1=document.getElementById('rdpK1'),k2=document.getElementById('rdpK2');
+ if(lamp)lamp.onclick=function(){var p=document.getElementById('rdp');p.classList.toggle('lamp');lamp.classList.toggle('on',p.classList.contains('lamp'));};
+ if(pw)pw.onclick=function(){if(rdState.playing)radioStop();else if(rdState.id)radioPlay(rdState.id);else rdStep(1);};
+ if(rc)rc.onclick=function(){if(rdState.id){radioPlay(rdState.id);rdSay('بنحاول نوصل تاني…');}else rdSay('اختار محطة الأول');};
+ if(fv)fv.onclick=function(){if(rdState.id)rdToggleFav(rdState.id);else rdSay('اختار محطة الأول');};
+ if(k1)rdKnobStep(k1);
+ if(k2)rdKnobVol(k2);
+ var a=radioEl();a.volume=rdVol;
+ window.addEventListener('offline',function(){if(rdState.playing)rdSay('النت فصل. البث المباشر محتاج إنترنت، وهيرجع لوحده أول ما النت يرجع',true);});
+ window.addEventListener('online',function(){
+  if(rdState.playing&&rdState.id){rdRetried=0;var el=radioEl(),st=radioById(rdState.id);
+   if(st){el.src=st.u+'?t='+Date.now();var p=el.play();if(p&&p.catch)p.catch(function(){});rdSay('النت رجع، بنكمّل البث');}}
+ });
+ setInterval(function(){
+  if(!rdState.playing){rdLastCt=a.currentTime;rdLastT=Date.now();return;}
+  if(a.currentTime!==rdLastCt){rdLastCt=a.currentTime;rdLastT=Date.now();return;}
+  if(Date.now()-rdLastT<20000)return;
+  rdLastT=Date.now();
+  if(navigator.onLine===false){rdSay('النت واقف. البث المباشر محتاج إنترنت.',true);return;}
+  if(rdRetried<1&&rdState.id){rdRetried++;var st=radioById(rdState.id);
+   if(st){a.src=st.u+'?t='+Date.now();var p=a.play();if(p&&p.catch)p.catch(function(){});rdSay('البث وقف، بنحاول نوصّل تاني…');}}
+  else{radioFail();rdSay('البث مش راضي يشتغل. جرّب محطة تانية.');}
+ },5000);
+})();
 document.addEventListener('click',function(e){
  var g=e.target.closest('[data-go="radio"]');
  if(g){setTimeout(function(){go('radio');},0);}
@@ -3044,7 +3250,7 @@ function hideSplash(){
 }
 function boot(){
  load();setNight();
- if(!S.radio)S.radio={id:null,g:'quran'};
+ if(!S.radio)S.radio={id:null,g:'radio'};
  if(S.radio.id&&radioById(S.radio.id)){rdState.id=S.radio.id;}
  radioPaint();
  if(!isStandalone){document.getElementById('installBtn').style.display='flex';}
