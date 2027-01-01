@@ -665,6 +665,7 @@ body.night .qalign.on{background:rgba(248,183,43,.20);color:var(--gold)}
       <div class="gitem" data-go="hisn"><div class="av"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></div><div><b>حصن المسلم</b><span>أذكار اليوم والليلة</span></div></div>
       <div class="gitem" data-go="ruqya"><div class="av"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 8h7M8 12h5"/></svg></div><div><b>الرقية الشرعية</b><span>من القرآن والسنة</span></div></div>
       <div class="gitem" data-go="moods"><div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5-2 4-2 4 2 4 2"/></svg></div><div><b>كيف تشعر الآن؟</b><span>دعاء لحالتك</span></div></div>
+      <div class="gitem" data-go="mourn"><div class="av"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.2-4.6-7.2-10.2A4.3 4.3 0 0112 7.6a4.3 4.3 0 017.2 2.7c0 5.6-7.2 10.2-7.2 10.2z"/></svg></div><div><b>أدعية للمتوفى</b><span>ذكر · أنثى</span></div></div>
       <div class="gitem" data-go="names"><div class="av"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/></svg></div><div><b>أسماء الله الحسنى</b><span>بمعانيها</span></div></div>
     </div>
     <div class="seg" id="adhSeg"></div>
@@ -850,7 +851,7 @@ body.night .qalign.on{background:rgba(248,183,43,.20);color:var(--gold)}
       <div class="gitem" data-go="stats"><div class="av"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></div><div><b>أذكار الشاشة</b><span>إحصاءاتك</span></div></div>
     </div>
     <div class="card" style="margin-top:14px">
-      <div class="sec"><h3>عن البرنامج</h3><span class="chip" id="aboutVer">الإصدار ١.٩.٣ · بناء ٢٥</span></div>
+      <div class="sec"><h3>عن البرنامج</h3><span class="chip" id="aboutVer">الإصدار ١.١٠.٠ · بناء ٢٦</span></div>
       <div class="tiny muted" style="line-height:1.9"><b style="color:var(--navy);font-size:14px">محراب</b><br>مواقيت الصلاة والقرآن والأذكار.<br>القرآن بالرسم العثماني، والأحاديث والأذكار من إسلام ويب بمصادرها.</div>
       <button id="shareBtn" style="margin-top:12px;width:100%;height:40px;border-radius:12px;background:rgba(19,58,99,.07);color:var(--navy);font-weight:700;font-size:12.5px">شارك التطبيق</button>
     </div>
@@ -908,6 +909,12 @@ body.night .qalign.on{background:rgba(248,183,43,.20);color:var(--gold)}
       <div class="ptime" style="margin-top:4px">اختر حالتك — والدعاء المناسب لها</div>
     </div>
     <div class="mood" id="moodGrid"></div>
+    <div class="footerline">تطوير Our Goal — 01229080711</div>
+  </section>
+
+  <!-- ============ أدعية للمتوفى ============ -->
+  <section class="screen" id="scr-mourn">
+    <div id="mnBody"></div>
     <div class="footerline">تطوير Our Goal — 01229080711</div>
   </section>
 
@@ -970,7 +977,7 @@ body.night .qalign.on{background:rgba(248,183,43,.20);color:var(--gold)}
 
 <script>
 /* ===== محراب v1.1 — تطوير Our Goal ===== */
-var VERSION='1.9.3',BUILD='25';
+var VERSION='1.10.0',BUILD='26';
 function verAr(){return VERSION.split('.').map(arNum).join('.');}
 function verLineTxt(){return 'الإصدار '+verAr()+' · بناء '+arNum(BUILD);}
 try{var _av=document.getElementById('aboutVer');if(_av)_av.textContent=verLineTxt();}catch(e){}
@@ -1188,7 +1195,7 @@ p:[
 /* ===== state ===== */
 var S={city:'cairo',method:'egypt',night:false,font:1,vib:true,bookmark:null,marks:[],
  diag:false,azan:{on:false,snd:'adhan',p:{fajr:1,dhuhr:1,asr:1,maghrib:1,isha:1}},
- tasbeeh:{d:0,t:33,c:0,r:0,tot:0},adh:{day:'',k:'morning',v:{}},hd:{k:'nawawi'}};
+ tasbeeh:{d:0,t:33,c:0,r:0,tot:0},adh:{day:'',k:'morning',v:{}},hd:{k:'nawawi'},mourn:'m'};
 function load(){try{var r=JSON.parse(localStorage.getItem(LS)||'{}');for(var k in r){if(r[k]!==undefined&&r[k]!==null)S[k]=r[k];}}catch(e){}}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
 function city(){for(var i=0;i<CITIES.length;i++){if(CITIES[i].id===S.city)return CITIES[i];}return CITIES[0];}
@@ -1347,7 +1354,7 @@ function loadQuran(cb){
 function surahMeta(n){for(var i=0;i<SURAHS.length;i++){if(SURAHS[i][0]===n)return SURAHS[i];}return [n,'سورة',0,'م']}
 
 /* ===== تنقّل ===== */
-var TABS=['today','quran','adhkar','hadiths','times','qibla','tasbeeh','radio','more','khatma','names','cal','hisn','ruqya','moods','stats'];
+var TABS=['today','quran','adhkar','hadiths','times','qibla','tasbeeh','radio','more','khatma','names','cal','hisn','ruqya','moods','mourn','stats'];
 function go(id,quiet){
  for(var i=0;i<TABS.length;i++){
   var sc=document.getElementById('scr-'+TABS[i]);
@@ -1371,6 +1378,7 @@ function go(id,quiet){
  if(id==='hisn'){hisnSel=null;renderHisn();}
  if(id==='ruqya')renderRuqya();
  if(id==='moods')renderMoods();
+ if(id==='mourn')renderMourn();
  if(id==='stats')renderStats();
 }
 function setNight(){
@@ -3071,6 +3079,42 @@ function openMood(i){
  panel.innerHTML=h;sheet.className='sheet on';
 }
 
+/* --- أدعية المتوفى --- */
+var MOURN=[
+ {g:1,s:'صحيح مسلم ٩٦٣',t:'اللَّهُمَّ اغْفِرْ {لَهُ|لَهَا} وَارْحَمْ{هُ|هَا} وَعَافِ{هِ|هَا} وَاعْفُ {عَنْهُ|عَنْهَا} وَأَكْرِمْ نُزُلَ{هُ|هَا} وَوَسِّعْ مُدْخَلَ{هُ|هَا} وَاغْسِلْ{هُ|هَا} بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ وَنَقِّ{هِ|هَا} مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الْأَبْيَضَ مِنَ الدَّنَسِ وَأَبْدِلْ{هُ|هَا} دَارًا خَيْرًا مِنْ دَارِ{هِ|هَا} وَأَهْلًا خَيْرًا مِنْ أَهْلِ{هِ|هَا} وَزَوْجًا خَيْرًا مِنْ زَوْجِ{هِ|هَا} وَأَدْخِلْ{هُ|هَا} الْجَنَّةَ وَأَعِذْ{هُ|هَا} مِنْ عَذَابِ الْقَبْرِ أَوْ مِنْ عَذَابِ النَّارِ'},
+ {g:1,s:'سنن أبي داود ٣٢٠٢ · صحيح · ضع مكان فلان اسم المتوفى',t:'اللَّهُمَّ إِنَّ {فُلَانَ بْنَ فُلَانٍ|فُلَانَةَ بِنْتَ فُلَانٍ} فِي ذِمَّتِكَ وَحَبْلِ جِوَارِكَ فَقِهِ مِنْ فِتْنَةِ الْقَبْرِ وَعَذَابِ النَّارِ وَأَنْتَ أَهْلُ الْوَفَاءِ وَالْحَمْدِ، اللَّهُمَّ فَاغْفِرْ {لَهُ|لَهَا} وَارْحَمْ{هُ|هَا} إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ'},
+ {g:0,s:'سنن أبي داود ٣٢٠١ · صحيح',t:'اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا وَصَغِيرِنَا وَكَبِيرِنَا وَذَكَرِنَا وَأُنْثَانَا وَشَاهِدِنَا وَغَائِبِنَا، اللَّهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الْإِيمَانِ وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الْإِسْلَامِ، اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُ وَلَا تُضِلَّنَا بَعْدَهُ'},
+ {g:0,s:'صحيح مسلم ٩٧٥ · عند زيارة القبور',t:'السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ لَلَاحِقُونَ، أَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ'},
+ {g:0,q:1,s:'سورة إبراهيم ٤١',t:'رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ'},
+ {g:0,q:1,s:'سورة الحشر ١٠',t:'رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِلَّذِينَ آمَنُوا رَبَّنَا إِنَّكَ رَءُوفٌ رَحِيمٌ'},
+ {g:0,q:1,s:'سورة الإسراء ٢٤',t:'رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا'}
+];
+function mournTxt(s){
+ var f=S.mourn==='f';
+ return String(s).replace(/\{([^|}]*)\|([^}]*)\}/g,function(_,a,b){return f?b:a;});
+}
+function renderMourn(){
+ var el=document.getElementById('mnBody');if(!el)return;
+ var f=S.mourn==='f';
+ var h='<div class="hero" style="padding-bottom:18px"><div class="glow"></div><div class="lbl">الأدعية</div>'+
+  '<div class="pname" style="font-size:21px;margin-top:4px">أدعية للمتوفى</div>'+
+  '<div class="ptime" style="margin-top:4px">'+(f?'الدعاء لميتة أنثى — الصيغة بالمؤنث':'الدعاء لميت ذكر — الصيغة بالمذكر')+'</div></div>';
+ h+='<div class="seg" id="mnSeg"><button data-mg="m"'+(f?'':' class="on"')+'>ذكر</button><button data-mg="f"'+(f?' class="on"':'')+'>أنثى</button></div>';
+ h+='<div class="row" style="padding:9px 18px 0"><span class="tiny muted">الأدعية اللي جنبها «مذكر / مؤنث» بتتغيّر صيغتها مع السويتش</span></div>';
+ for(var i=0;i<MOURN.length;i++){
+  var d=MOURN[i];
+  h+='<div class="card dk"><div class="txt"'+(d.q?' style="font-family:\'Uthmanic HAFS\',\'Amiri\',serif;line-height:2.1"':'')+'>'+mournTxt(d.t)+'</div>'+
+   '<div class="ft"><span class="src">'+d.s+'</span>'+(d.g?'<span class="cnt">'+(f?'مؤنث':'مذكر')+'</span>':'')+'</div></div>';
+ }
+ h+='<div class="card"><div class="sec"><h3>بعد الدفن</h3><span class="tiny muted">أبو داود ٣٢٢١</span></div>'+
+  '<div class="dk" style="padding:0"><div class="txt">اسْتَغْفِرُوا لِأَخِيكُمْ وَسَلُوا لَهُ التَّثْبِيتَ فَإِنَّهُ الْآنَ يُسْأَلُ</div></div></div>';
+ h+='<div class="card"><div class="tiny muted" style="line-height:1.9">النصوص والمصادر من صحيح مسلم وسنن أبي داود والقرآن الكريم. الأدعية اللي جنبها «مذكر/مؤنث» صيغتها بتتغيّر مع السويتش، واللي من غير علامة صيغتها واحدة للذكر والأنثى. المصدر والعزو على كل دعاء.</div></div>';
+ el.innerHTML=h;
+}
+function setMourn(g){
+ S.mourn=(g==='f'?'f':'m');save();renderMourn();
+}
+
 /* --- أذكار الشاشة --- */
 function renderStats(){
  var s=stats0(),b=document.getElementById('stBox');if(!b)return;
@@ -3208,7 +3252,7 @@ function initExtras(){
 }
 document.addEventListener('click',function(e){
  if(!e.target.closest)return;
- var t=e.target.closest('[data-khnew],[data-khmark],[data-khopen],[data-khrem],[data-hisnopen],[data-hisnback],[data-hisn],[data-mood],[data-rec]');
+ var t=e.target.closest('[data-khnew],[data-khmark],[data-khopen],[data-khrem],[data-hisnopen],[data-hisnback],[data-hisn],[data-mood],[data-mg],[data-rec]');
  if(!t)return;
  if(t.hasAttribute('data-khnew')){khNew(+t.getAttribute('data-khnew'));return;}
  if(t.hasAttribute('data-khmark')){khMark();return;}
@@ -3222,6 +3266,7 @@ document.addEventListener('click',function(e){
  if(t.hasAttribute('data-hisnback')){hisnSel=null;renderHisn();return;}
  if(t.hasAttribute('data-hisn')){hisnTap(+t.getAttribute('data-hisn'));return;}
  if(t.hasAttribute('data-mood')){openMood(+t.getAttribute('data-mood'));return;}
+ if(t.hasAttribute('data-mg')){setMourn(t.getAttribute('data-mg'));return;}
  if(t.hasAttribute('data-rec')){
   S.rec=+t.getAttribute('data-rec');save();closeSheet();
   if(recAudio){recAudio.pause();}
